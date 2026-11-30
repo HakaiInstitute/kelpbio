@@ -29,6 +29,18 @@ ran_beta <- function(n, alpha, beta) {
   stats::rbeta(n, shape1 = alpha, shape2 = beta)
 }
 
+# Gamma deviance and deviance residual (shape/rate of stats::dgamma()). The
+# deviance is scaled by the shape so residuals have unit scale, as in extras
+# from 0.10.0.9005, which is not yet on CRAN.
+dev_gamma <- function(x, shape, rate) {
+  mu <- shape / rate
+  2 * shape * (-log(x / mu) + (x - mu) / mu)
+}
+
+res_gamma <- function(x, shape, rate) {
+  sign(x - shape / rate) * sqrt(pmax(dev_gamma(x, shape, rate), 0))
+}
+
 # Gamma with a presence hurdle (shape/rate of stats::dgamma(), extras-style): a
 # value is 0 with probability 1 - plogis(logit_p), and otherwise Gamma. The
 # Bernoulli terms are taken on the log-odds scale, as in
@@ -57,7 +69,7 @@ res_hurdle_gamma <- function(x, logit_p, shape, rate) {
     stats::plogis(logit_p, log.p = TRUE),
     stats::plogis(logit_p, lower.tail = FALSE, log.p = TRUE)
   )
-  dev <- dev_bern + ifelse(present, extras::dev_gamma(x + !present, shape, rate), 0)
+  dev <- dev_bern + ifelse(present, dev_gamma(x + !present, shape, rate), 0)
   sign(x - stats::plogis(logit_p) * shape / rate) * sqrt(pmax(dev, 0))
 }
 

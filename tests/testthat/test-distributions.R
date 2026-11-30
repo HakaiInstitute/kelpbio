@@ -1,3 +1,11 @@
+test_that("res_gamma() is the shape-scaled Gamma deviance residual", {
+  x <- c(0.5, 2, 4)
+  ll_sat <- stats::dgamma(x, shape = 4, rate = 4 / x, log = TRUE)
+  dev <- 2 * (ll_sat - stats::dgamma(x, shape = 4, rate = 2, log = TRUE))
+  expect_equal(res_gamma(x, 4, 2)^2, dev)
+  expect_equal(sign(res_gamma(x, 4, 2)), c(-1, 0, 1))
+})
+
 test_that("res_beta matches a numerically maximised saturated likelihood", {
   alpha <- 0.088 * 170
   beta <- (1 - 0.088) * 170
