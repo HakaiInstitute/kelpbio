@@ -6,10 +6,6 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/HakaiInstitute/kelpbio/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/HakaiInstitute/kelpbio/actions/workflows/R-CMD-check.yaml)
-[![R-universe
-version](https://hakaiinstitute.r-universe.dev/kelpbio/badges/version)](https://hakaiinstitute.r-universe.dev/kelpbio)
-[![R-universe
-status](https://hakaiinstitute.r-universe.dev/kelpbio/badges/checks)](https://hakaiinstitute.r-universe.dev/kelpbio)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
@@ -28,24 +24,14 @@ totals.
 
 ## Installation
 
-Install the pre-built binary from the Hakai R-universe (macOS and
-Windows):
-
-``` r
-install.packages(
-  "kelpbio",
-  repos = c("https://hakaiinstitute.r-universe.dev", getOption("repos"))
-)
-```
-
-Install from source (Linux, or to build from GitHub):
+Install from GitHub:
 
 ``` r
 # install.packages("pak")
 pak::pak("HakaiInstitute/kelpbio")
 ```
 
-Source builds require a C++ toolchain:
+The package is built from source, which requires a C++ toolchain:
 
 - Linux: `sudo apt install build-essential`
 - Windows: [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
@@ -138,8 +124,7 @@ citation("kelpbio")
 #> To cite kelpbio in publications use:
 #> 
 #>   Dalgarno S (2026). _kelpbio: Bayesian Kelp Biomass Estimation_. R
-#>   package version 0.0.0.9000,
-#>   <https://github.com/HakaiInstitute/kelpbio>.
+#>   package version 0.1.0, <https://github.com/HakaiInstitute/kelpbio>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -147,7 +132,7 @@ citation("kelpbio")
 #>     title = {kelpbio: Bayesian Kelp Biomass Estimation},
 #>     author = {Seb Dalgarno},
 #>     year = {2026},
-#>     note = {R package version 0.0.0.9000},
+#>     note = {R package version 0.1.0},
 #>     url = {https://github.com/HakaiInstitute/kelpbio},
 #>   }
 ```

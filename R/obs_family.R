@@ -137,7 +137,7 @@ survey_weight_cv <- function(grid) {
     ),
     gamma = list(
       log_lik = extras::log_lik_gamma,
-      res = extras::res_gamma,
+      res = res_gamma,
       ran = extras::ran_gamma
     ),
     weibull = list(
