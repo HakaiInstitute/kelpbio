@@ -43,6 +43,8 @@ test_that("reference-diameter by site is pointrange with sites on x, no facet", 
   expect_true(any(grepl("GeomPointrange", geoms)))
   expect_false(any(grepl("GeomRibbon", geoms)))
   expect_s3_class(gg$facet, "FacetNull")
+  # Every site keeps its label, on two staggered rows.
+  expect_identical(gg$scales$get_scales("x")$guide$params$n.dodge, 2)
 })
 
 test_that("reference-diameter by site:year puts year on x, facets by site", {
@@ -69,6 +71,7 @@ test_that("whole-number years are continuous, a new year keeps a discrete axis",
   breaks <- stats::na.omit(x_scale$get_breaks())
   expect_true(all(breaks == round(breaks)))
   expect_false(any(grepl(",", x_scale$get_labels())))
+  expect_true(gg$scales$get_scales("x")$guide$params$check.overlap)
 
   maps$year <- as.character(maps$year)
   maps$year[1] <- "new"
@@ -95,6 +98,12 @@ test_that("columns over many years are visually stable", {
     withr::local_seed(1)
     kb_predict_biomass_canopy(fit_cover_calibration_sim_nereo, maps)
   }
+  # Seven years get a tick each, which collide in panels as narrow as the app's.
+  vdiffr::expect_doppelganger(
+    "canopy biomass over seven years",
+    kb_plot_predictions(site_years(2019:2025), max_facets = Inf) +
+      ggplot2::facet_wrap("site", ncol = 5)
+  )
   vdiffr::expect_doppelganger(
     "canopy biomass over ten years",
     kb_plot_predictions(site_years(2016:2025), geom = "bar", max_facets = Inf)

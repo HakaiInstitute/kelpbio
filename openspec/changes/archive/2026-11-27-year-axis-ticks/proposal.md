@@ -1,12 +1,13 @@
 ## Why
 
 `kb_plot_predictions()` draws `year` on a discrete axis, so every year gets a tick label.
-Across the 11 years of the Hakai Institute canopy data, the labels overlap in the narrow facet panels and cannot be read.
+Across the 7 to 11 years of the Hakai Institute data, the labels overlap in narrow facet panels and cannot be read, and the same happens to site names when 15 or more sites share the x-axis.
 
 ## What Changes
 
-- A year x-axis whose years are all whole numbers SHALL be continuous, with whole-number ticks chosen by ggplot's default breaks and no thousands separator, so the labels thin as years are added and years without predictions show as gaps.
-- Any other non-numeric x-axis, including years with a new level such as `"new"`, SHALL stay discrete and drop tick labels that would overlap.
+- A year x-axis whose years are all whole numbers SHALL be continuous, with whole-number ticks and no thousands separator, so years without predictions show as gaps; tick labels that would overlap in a narrow panel are dropped.
+- A year x-axis that is not all whole numbers, such as one with a new level `"unknown"`, SHALL stay discrete and drop overlapping tick labels.
+- Any other non-numeric x-axis, such as site, SHALL keep every tick label on two staggered rows, since a dropped site label cannot be inferred from its neighbours.
 
 ## Capabilities
 

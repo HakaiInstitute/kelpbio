@@ -1,7 +1,7 @@
 ## 1. Axis
 
 - [x] 1.1 In `kb_plot_predictions()`, convert a `year` x-axis whose labels are all whole numbers to integers and draw it on a continuous scale with whole-number breaks
-- [x] 1.2 Give every other non-numeric x-axis a discrete scale that drops overlapping tick labels
+- [x] 1.2 Drop overlapping tick labels on a year axis, and stagger the tick labels of any other discrete axis on two rows
 
 ## 2. Tests
 

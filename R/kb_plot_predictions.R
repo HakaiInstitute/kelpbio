@@ -194,13 +194,18 @@ kb_plot_predictions <- function(
       ggplot2::scale_x_log10(labels = plain_labels) +
       ggplot2::scale_y_log10(labels = plain_labels)
   )
+  # Narrow panels cannot fit every label. Years drop the labels that would
+  # overlap, since the rest still place them; other groups, such as sites,
+  # keep every label on two staggered rows.
+  guide <- if (identical(x, "year")) {
+    ggplot2::guide_axis(check.overlap = TRUE)
+  } else {
+    ggplot2::guide_axis(n.dodge = 2)
+  }
   if (year_axis) {
-    gg <- gg + ggplot2::scale_x_continuous(breaks = whole_breaks)
+    gg <- gg + ggplot2::scale_x_continuous(breaks = whole_breaks, guide = guide)
   } else if (!is.numeric(plotted[[x]])) {
-    gg <- gg +
-      ggplot2::scale_x_discrete(
-        guide = ggplot2::guide_axis(check.overlap = TRUE)
-      )
+    gg <- gg + ggplot2::scale_x_discrete(guide = guide)
   } else if (log_axis != "xy") {
     gg <- gg + ggplot2::scale_x_continuous(labels = plain_labels)
   }
