@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/HakaiInstitute/kelpbio/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/HakaiInstitute/kelpbio/blob/v0.1.0/inst/CITATION)
 
 Dalgarno S (2026). *kelpbio: Bayesian Kelp Biomass Estimation*. R
 package version 0.1.0, <https://github.com/HakaiInstitute/kelpbio>.
