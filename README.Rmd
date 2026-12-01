@@ -18,6 +18,8 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/HakaiInstitute/kelpbio/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/HakaiInstitute/kelpbio/actions/workflows/R-CMD-check.yaml)
+[![R-universe version](https://hakaiinstitute.r-universe.dev/kelpbio/badges/version)](https://hakaiinstitute.r-universe.dev/kelpbio)
+[![R-universe status](https://hakaiinstitute.r-universe.dev/kelpbio/badges/checks)](https://hakaiinstitute.r-universe.dev/kelpbio)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
@@ -33,14 +35,23 @@ Methods are designed to produce annual estimates (e.g., for the peak season), wi
 
 ## Installation
 
-Install from GitHub:
+Install the pre-built binary from the Hakai R-universe (macOS and Windows), which needs no compilation:
+
+``` r
+install.packages(
+  "kelpbio",
+  repos = c("https://hakaiinstitute.r-universe.dev", getOption("repos"))
+)
+```
+
+Or install from GitHub (Linux, or for the development version):
 
 ``` r
 # install.packages("pak")
 pak::pak("HakaiInstitute/kelpbio")
 ```
 
-The package is built from source, which requires a C++ toolchain:
+Installing from GitHub builds the package from source, which requires a C++ toolchain:
 
 - Linux: `sudo apt install build-essential`
 - Windows: [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
