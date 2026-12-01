@@ -28,8 +28,7 @@ totals.
 
 ## Installation
 
-Install the pre-built binary from the Hakai R-universe (macOS and
-Windows), which needs no compilation:
+Install from the Hakai R-universe:
 
 ``` r
 install.packages(
@@ -38,15 +37,19 @@ install.packages(
 )
 ```
 
-Or install from GitHub (Linux, or for the development version):
+On macOS and Windows this installs a pre-built binary. On Linux it
+builds the package from source, which requires a C++ toolchain
+(`sudo apt install build-essential`).
+
+Or install from GitHub:
 
 ``` r
 # install.packages("pak")
 pak::pak("HakaiInstitute/kelpbio")
 ```
 
-Installing from GitHub builds the package from source, which requires a
-C++ toolchain:
+Installing from GitHub builds from source on every platform, which
+requires a C++ toolchain:
 
 - Linux: `sudo apt install build-essential`
 - Windows: [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
