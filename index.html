@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">kelpbio</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,17 +81,18 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install the pre-built binary from the Hakai R-universe (macOS and Windows):</p>
+<p>Install from the Hakai R-universe:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
 <span>  <span class="st">"kelpbio"</span>,</span>
 <span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://hakaiinstitute.r-universe.dev"</span>, <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"repos"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Install from source (Linux, or to build from GitHub):</p>
+<p>On macOS and Windows this installs a pre-built binary, which is faster because the Stan models are already compiled. On Linux it builds the package from source, which requires a C++ toolchain (<code>sudo apt install build-essential</code>).</p>
+<p>Or install from GitHub:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"HakaiInstitute/kelpbio"</span><span class="op">)</span></span></code></pre></div>
-<p>Source builds require a C++ toolchain:</p>
+<p>Installing from GitHub builds from source on every platform, which requires a C++ toolchain:</p>
 <ul>
 <li>Linux: <code>sudo apt install build-essential</code>
 </li>
@@ -172,8 +173,7 @@
 <span><span class="co">#&gt; To cite kelpbio in publications use:</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Dalgarno S (2026). _kelpbio: Bayesian Kelp Biomass Estimation_. R</span></span>
-<span><span class="co">#&gt;   package version 0.0.0.9000,</span></span>
-<span><span class="co">#&gt;   &lt;https://github.com/HakaiInstitute/kelpbio&gt;.</span></span>
+<span><span class="co">#&gt;   package version 0.1.0, &lt;https://github.com/HakaiInstitute/kelpbio&gt;.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; A BibTeX entry for LaTeX users is</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -181,7 +181,7 @@
 <span><span class="co">#&gt;     title = {kelpbio: Bayesian Kelp Biomass Estimation},</span></span>
 <span><span class="co">#&gt;     author = {Seb Dalgarno},</span></span>
 <span><span class="co">#&gt;     year = {2026},</span></span>
-<span><span class="co">#&gt;     note = {R package version 0.0.0.9000},</span></span>
+<span><span class="co">#&gt;     note = {R package version 0.1.0},</span></span>
 <span><span class="co">#&gt;     url = {https://github.com/HakaiInstitute/kelpbio},</span></span>
 <span><span class="co">#&gt;   }</span></span></code></pre></div>
 </div>

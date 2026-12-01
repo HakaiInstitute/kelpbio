@@ -14,8 +14,7 @@ totals.
 
 ## Installation
 
-Install the pre-built binary from the Hakai R-universe (macOS and
-Windows):
+Install from the Hakai R-universe:
 
 ``` r
 
@@ -25,7 +24,12 @@ install.packages(
 )
 ```
 
-Install from source (Linux, or to build from GitHub):
+On macOS and Windows this installs a pre-built binary, which is faster
+because the Stan models are already compiled. On Linux it builds the
+package from source, which requires a C++ toolchain
+(`sudo apt install build-essential`).
+
+Or install from GitHub:
 
 ``` r
 
@@ -33,7 +37,8 @@ Install from source (Linux, or to build from GitHub):
 pak::pak("HakaiInstitute/kelpbio")
 ```
 
-Source builds require a C++ toolchain:
+Installing from GitHub builds from source on every platform, which
+requires a C++ toolchain:
 
 - Linux: `sudo apt install build-essential`
 - Windows: [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
@@ -133,8 +138,7 @@ citation("kelpbio")
 #> To cite kelpbio in publications use:
 #> 
 #>   Dalgarno S (2026). _kelpbio: Bayesian Kelp Biomass Estimation_. R
-#>   package version 0.0.0.9000,
-#>   <https://github.com/HakaiInstitute/kelpbio>.
+#>   package version 0.1.0, <https://github.com/HakaiInstitute/kelpbio>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -142,7 +146,7 @@ citation("kelpbio")
 #>     title = {kelpbio: Bayesian Kelp Biomass Estimation},
 #>     author = {Seb Dalgarno},
 #>     year = {2026},
-#>     note = {R package version 0.0.0.9000},
+#>     note = {R package version 0.1.0},
 #>     url = {https://github.com/HakaiInstitute/kelpbio},
 #>   }
 ```
