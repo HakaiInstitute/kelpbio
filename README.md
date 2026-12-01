@@ -37,8 +37,9 @@ install.packages(
 )
 ```
 
-On macOS and Windows this installs a pre-built binary. On Linux it
-builds the package from source, which requires a C++ toolchain
+On macOS and Windows this installs a pre-built binary, which is faster
+because the Stan models are already compiled. On Linux it builds the
+package from source, which requires a C++ toolchain
 (`sudo apt install build-essential`).
 
 Or install from GitHub:
