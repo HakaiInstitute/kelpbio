@@ -64,17 +64,19 @@ log_lik_hurdle_gamma <- function(x, logit_p, shape, rate) {
 # is 0, so its deviance is -2 times the log probability of the outcome.
 res_hurdle_gamma <- function(x, logit_p, shape, rate) {
   present <- x > 0
-  dev_bern <- -2 * ifelse(
-    present,
-    stats::plogis(logit_p, log.p = TRUE),
-    stats::plogis(logit_p, lower.tail = FALSE, log.p = TRUE)
-  )
+  dev_bern <- -2 *
+    ifelse(
+      present,
+      stats::plogis(logit_p, log.p = TRUE),
+      stats::plogis(logit_p, lower.tail = FALSE, log.p = TRUE)
+    )
   dev <- dev_bern + ifelse(present, dev_gamma(x + !present, shape, rate), 0)
   sign(x - stats::plogis(logit_p) * shape / rate) * sqrt(pmax(dev, 0))
 }
 
 ran_hurdle_gamma <- function(n, logit_p, shape, rate) {
-  extras::ran_bern(n, stats::plogis(logit_p)) * extras::ran_gamma(n, shape, rate)
+  extras::ran_bern(n, stats::plogis(logit_p)) *
+    extras::ran_gamma(n, shape, rate)
 }
 
 # Weibull helpers (shape/scale of stats::dweibull(), extras-style).

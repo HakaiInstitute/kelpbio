@@ -27,24 +27,51 @@ test_that("a canopy larger than its classified area errors", {
 })
 
 test_that("a missing or invalid column errors naming it", {
-  for (col in c("site", "year", "canopy_area_m2", "canopy_tide_height_m", "classified_area_m2")) {
-    expect_error(kb_check_data_survey_canopy(canopy()[setdiff(names(canopy()), col)]), col)
+  for (col in c(
+    "site",
+    "year",
+    "canopy_area_m2",
+    "canopy_tide_height_m",
+    "classified_area_m2"
+  )) {
+    expect_error(
+      kb_check_data_survey_canopy(canopy()[setdiff(names(canopy()), col)]),
+      col
+    )
   }
-  expect_error(kb_check_data_survey_canopy(transform(canopy(), canopy_area_m2 = -1)), "canopy_area_m2")
-  expect_error(kb_check_data_survey_canopy(transform(canopy(), canopy_tide_height_m = NA)), "canopy_tide_height_m")
-  expect_error(kb_check_data_survey_canopy(transform(canopy(), classified_area_m2 = 0)), "classified_area_m2")
-  expect_error(kb_check_data_survey_canopy(transform(canopy(), year = 2021.5)), "year")
+  expect_error(
+    kb_check_data_survey_canopy(transform(canopy(), canopy_area_m2 = -1)),
+    "canopy_area_m2"
+  )
+  expect_error(
+    kb_check_data_survey_canopy(transform(canopy(), canopy_tide_height_m = NA)),
+    "canopy_tide_height_m"
+  )
+  expect_error(
+    kb_check_data_survey_canopy(transform(canopy(), classified_area_m2 = 0)),
+    "classified_area_m2"
+  )
+  expect_error(
+    kb_check_data_survey_canopy(transform(canopy(), year = 2021.5)),
+    "year"
+  )
 })
 
 test_that("errors name the data", {
   maps <- transform(canopy(), canopy_area_m2 = 6000)
   expect_error(kb_check_data_survey_canopy(maps), "`maps`")
-  expect_error(kb_check_data_survey_canopy(maps, x_name = "`canopy sheet`"), "canopy sheet")
+  expect_error(
+    kb_check_data_survey_canopy(maps, x_name = "`canopy sheet`"),
+    "canopy sheet"
+  )
 })
 
 test_that("implausible units warn", {
   expect_warning(
-    kb_check_data_survey_canopy(transform(canopy(), canopy_tide_height_m = c(40, 110, 80))),
+    kb_check_data_survey_canopy(transform(
+      canopy(),
+      canopy_tide_height_m = c(40, 110, 80)
+    )),
     "canopy_tide_height_m"
   )
 })

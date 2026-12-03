@@ -57,7 +57,10 @@ test_that("nthin > 1 still keeps exactly niters draws per chain", {
 
 test_that("prior_only switches the likelihood off in the Stan data", {
   expect_identical(capture_stan_data(weight_nereo_fit)$stan_data$prior_only, 0L)
-  expect_identical(capture_stan_data(weight_nereo_fit, prior_only = TRUE)$stan_data$prior_only, 1L)
+  expect_identical(
+    capture_stan_data(weight_nereo_fit, prior_only = TRUE)$stan_data$prior_only,
+    1L
+  )
 })
 
 test_that("zero-row data is accepted under prior_only", {
@@ -148,7 +151,10 @@ test_that("an unknown form errors before sampling, naming the forms", {
 test_that("data and prior errors name kb_fit_weight_nereo()", {
   local_fit_stan_stub(weight_nereo_fit)
   err <- expect_error(
-    kb_fit_weight_nereo(data.frame(site = "a", year = "2020"), progress = "none"),
+    kb_fit_weight_nereo(
+      data.frame(site = "a", year = "2020"),
+      progress = "none"
+    ),
     "diameter_mm"
   )
   expect_identical(err$call[[1]], quote(kb_fit_weight_nereo))

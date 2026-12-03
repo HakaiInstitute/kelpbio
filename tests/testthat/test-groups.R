@@ -3,8 +3,14 @@ test_that(".group_vars is the package-wide grouping set", {
 })
 
 test_that(".fit_levels reads a factor's fitted levels, empty when unused", {
-  expect_identical(.fit_levels(weight_nereo_fit, "site"), weight_nereo_fit$meta$site_levels)
-  expect_identical(.fit_levels(weight_nereo_fit, "year"), weight_nereo_fit$meta$year_levels)
+  expect_identical(
+    .fit_levels(weight_nereo_fit, "site"),
+    weight_nereo_fit$meta$site_levels
+  )
+  expect_identical(
+    .fit_levels(weight_nereo_fit, "year"),
+    weight_nereo_fit$meta$year_levels
+  )
   none <- structure(list(meta = list()), class = "kb_fit")
   expect_length(.fit_levels(none, "site"), 0L)
   expect_length(.fit_levels(none, "year"), 0L)
@@ -18,7 +24,10 @@ test_that("site_year_key joins site and year with a colon", {
 })
 
 test_that("id_text writes whole numbers in full", {
-  expect_identical(id_text(c(100000, 2021, 1234567890123456)), c("100000", "2021", "1234567890123456"))
+  expect_identical(
+    id_text(c(100000, 2021, 1234567890123456)),
+    c("100000", "2021", "1234567890123456")
+  )
   expect_identical(id_text(c(2.5, NA)), c("2.5", NA))
 })
 
@@ -54,6 +63,9 @@ test_that("with_year gives a numeric year its character level", {
 })
 
 test_that("with_year keeps a factor's level order", {
-  d <- data.frame(site = "a", year = factor(c("2021", "2019"), levels = c("2021", "2019")))
+  d <- data.frame(
+    site = "a",
+    year = factor(c("2021", "2019"), levels = c("2021", "2019"))
+  )
   expect_identical(levels(with_year(d)$year), c("2021", "2019"))
 })

@@ -18,7 +18,10 @@ test_that("posterior_predict is reproducible under a seed and not otherwise", {
   a <- withr::with_seed(7, posterior_predict(weight_nereo_fit))
   b <- withr::with_seed(7, posterior_predict(weight_nereo_fit))
   expect_identical(a, b)
-  expect_false(identical(a, withr::with_seed(8, posterior_predict(weight_nereo_fit))))
+  expect_false(identical(
+    a,
+    withr::with_seed(8, posterior_predict(weight_nereo_fit))
+  ))
 })
 
 test_that("a zero-observation fit still predicts at supplied new_data", {
@@ -34,7 +37,11 @@ test_that("a zero-observation fit still predicts at supplied new_data", {
 
 test_that("posterior_predict at new data is wider than posterior_epred", {
   nd <- data.frame(diameter_mm = c(20, 40, 60))
-  pp <- posterior_predict(weight_nereo_fit, new_data = nd, new_levels = "average")
+  pp <- posterior_predict(
+    weight_nereo_fit,
+    new_data = nd,
+    new_levels = "average"
+  )
   ep <- posterior_epred(weight_nereo_fit, new_data = nd, new_levels = "average")
   expect_equal(dim(pp), dim(ep))
   # On the log scale, as on the natural scale a few extreme draws of the
@@ -43,18 +50,28 @@ test_that("posterior_predict at new data is wider than posterior_epred", {
 })
 
 test_that("cover posterior_predict draws biomass of at least zero", {
-  nd <- data.frame(canopy_area_m2 = c(0, 40), plot_area_m2 = 200, canopy_tide_height_m = 0.5)
+  nd <- data.frame(
+    canopy_area_m2 = c(0, 40),
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 0.5
+  )
   withr::local_seed(1)
   pp <- posterior_predict(cover_calibration_nereo_fit, nd)
   expect_equal(ncol(pp), 2L)
   expect_true(all(pp >= 0))
   withr::local_seed(1)
-  wider <- posterior_predict(cover_calibration_nereo_fit, transform(nd, biomass_kg_m2 = 1, biomass_sd_kg_m2 = 1))
+  wider <- posterior_predict(
+    cover_calibration_nereo_fit,
+    transform(nd, biomass_kg_m2 = 1, biomass_sd_kg_m2 = 1)
+  )
   expect_gt(stats::sd(wider[, 2]), stats::sd(pp[, 2]))
 })
 
 test_that("errors name posterior_predict()", {
-  err <- expect_error(posterior_predict(weight_nereo_fit, data.frame(diameter_mm = -1)))
+  err <- expect_error(posterior_predict(
+    weight_nereo_fit,
+    data.frame(diameter_mm = -1)
+  ))
   expect_identical(err$call[[1]], quote(posterior_predict))
   err <- expect_error(posterior_predict(weight_nereo_fit, NULL, 1))
   expect_identical(err$call[[1]], quote(posterior_predict))

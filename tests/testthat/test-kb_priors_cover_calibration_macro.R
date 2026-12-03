@@ -3,8 +3,14 @@ test_that("kb_priors_cover_calibration_macro returns the default named prior lis
   expect_named(
     p,
     c(
-      "cover_slope", "biomass_floor", "tide_height_slope", "cv_residual",
-      "presence_intercept", "presence_cover_slope", "sd_site", "sd_year"
+      "cover_slope",
+      "biomass_floor",
+      "tide_height_slope",
+      "cv_residual",
+      "presence_intercept",
+      "presence_cover_slope",
+      "sd_site",
+      "sd_year"
     )
   )
   expect_equal(p$cover_slope, kb_prior_lognormal(2, 1))

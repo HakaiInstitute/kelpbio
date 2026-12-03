@@ -33,7 +33,9 @@ keep_parameters <- function(fit, variables) {
 # A fit as it would be built with `terms` switched off.
 omit_terms <- function(fit, terms) {
   fit$meta$terms <- lapply(fit$meta$terms, setdiff, terms)
-  if ("weight_floor" %in% terms) fit$meta$form <- "power"
+  if ("weight_floor" %in% terms) {
+    fit$meta$form <- "power"
+  }
   keep_parameters(fit, unlist(fit$meta$terms, use.names = FALSE))
 }
 
@@ -62,7 +64,11 @@ survey_biomass <- function(
   # Half the draws at each of mean -/+ a step, so each column's mean and SD are
   # exactly `mean` and `sd`, and no draw is negative while sd < mean.
   z <- rep(c(-1, 1), length.out = ndraws) * sqrt((ndraws - 1) / ndraws)
-  draws <- vapply(seq_along(mean), function(i) mean[i] + sd[i] * z, numeric(ndraws))
+  draws <- vapply(
+    seq_along(mean),
+    function(i) mean[i] + sd[i] * z,
+    numeric(ndraws)
+  )
   tibble::tibble(
     site = site,
     year = year,

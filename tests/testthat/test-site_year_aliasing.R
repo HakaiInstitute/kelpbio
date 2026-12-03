@@ -53,7 +53,10 @@ test_that("partial crossing (some sites span years) is not aliased", {
 test_that("site_year_aliasing uses values present, not unused factor levels", {
   d <- data.frame(
     site = factor(c("a", "a", "b", "b"), levels = c("a", "b", "c")),
-    year = factor(c("2019", "2020", "2019", "2020"), levels = c("2019", "2020", "2021"))
+    year = factor(
+      c("2019", "2020", "2019", "2020"),
+      levels = c("2019", "2020", "2021")
+    )
   )
   expect_identical(site_year_aliasing(d), character(0))
 })

@@ -91,7 +91,10 @@ test_that("a fitted site and year never observed together take no site:year effe
   fit <- size_nereo_fit
   s <- fit$meta$site_levels[1]
   y <- fit$meta$year_levels[1]
-  fit$meta$site_year_levels <- setdiff(fit$meta$site_year_levels, site_year_key(s, y))
+  fit$meta$site_year_levels <- setdiff(
+    fit$meta$site_year_levels,
+    site_year_key(s, y)
+  )
   grid <- data.frame(site = s, year = y)
 
   got <- posterior::draws_of(.linpred(fit, grid, "average"))
@@ -155,11 +158,19 @@ test_that("data_linpred checks new_data and new_levels before computing", {
 
 test_that("data_linpred rejects empty new_data and missing site or year", {
   expect_error(
-    data_linpred(weight_nereo_fit, data.frame(diameter_mm = numeric(0)), "average"),
+    data_linpred(
+      weight_nereo_fit,
+      data.frame(diameter_mm = numeric(0)),
+      "average"
+    ),
     "at least one row"
   )
   expect_error(
-    data_linpred(weight_nereo_fit, data.frame(diameter_mm = 30, site = NA), "average"),
+    data_linpred(
+      weight_nereo_fit,
+      data.frame(diameter_mm = 30, site = NA),
+      "average"
+    ),
     "site"
   )
   expect_error(
@@ -170,7 +181,11 @@ test_that("data_linpred rejects empty new_data and missing site or year", {
     data_linpred(weight_nereo_fit, data.frame(diameter_mm = Inf), "average"),
     "finite"
   )
-  res <- data_linpred(weight_nereo_fit, data.frame(diameter_mm = 30, year = 2099), "average")
+  res <- data_linpred(
+    weight_nereo_fit,
+    data.frame(diameter_mm = 30, year = 2099),
+    "average"
+  )
   expect_equal(res$group_vars, "year")
 })
 
@@ -207,7 +222,9 @@ test_that("a power-law fit's mean is log(alpha) + diameter_power * log(x), with 
   lp_floor <- posterior::draws_of(.linpred(weight_nereo_fit, grid, "average"))
   floor <- as.numeric(posterior::draws_of(weight_nereo_fit$draws$weight_floor))
   expect_equal(exp(lp_power), exp(lp_floor) - floor, ignore_attr = TRUE)
-  b_power <- as.numeric(posterior::draws_of(weight_nereo_fit$draws$diameter_power))
+  b_power <- as.numeric(posterior::draws_of(
+    weight_nereo_fit$draws$diameter_power
+  ))
   expect_equal(
     lp_power[, 2] - lp_power[, 1],
     b_power * (log(40) - log(15)),

@@ -10,7 +10,14 @@
 # Flags combine (--fits=wetdry --check). Also available as Positron / VS Code
 # tasks "kelpbio: ..." (.vscode/tasks.json).
 
-models <- c("weight", "size", "wetdry", "carbon", "nitrogen", "cover_calibration")
+models <- c(
+  "weight",
+  "size",
+  "wetdry",
+  "carbon",
+  "nitrogen",
+  "cover_calibration"
+)
 usage <- paste(
   "Usage: Rscript scripts/build.R [--fits[=<models>]] [--check] [--site]",
   "  --fits           also rebuild the pre-fit models and test fixtures (Stan MCMC)",
@@ -30,7 +37,14 @@ unknown <- setdiff(args, c("--check", "--site", fits_arg))
 fit_models <- unique(unlist(strsplit(sub("^--fits=?", "", fits_arg), ",")))
 unknown <- c(unknown, setdiff(fit_models, models))
 if (length(unknown)) {
-  cat("Unknown option: ", paste(unknown, collapse = " "), "\n\n", usage, "\n", sep = "")
+  cat(
+    "Unknown option: ",
+    paste(unknown, collapse = " "),
+    "\n\n",
+    usage,
+    "\n",
+    sep = ""
+  )
   quit(status = 1)
 }
 
@@ -42,7 +56,9 @@ if (rebuild_fits && !length(fit_models)) {
 }
 message(
   "Build: install, document",
-  if (rebuild_fits) paste0(" + rebuild fits (", paste(fit_models, collapse = ", "), ")"),
+  if (rebuild_fits) {
+    paste0(" + rebuild fits (", paste(fit_models, collapse = ", "), ")")
+  },
   if (full_check) " + R CMD check" else " + test",
   if (build_site) " + pkgdown"
 )

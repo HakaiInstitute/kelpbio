@@ -68,14 +68,23 @@ test_that("dry and carbon are per-draw conversions of wet", {
   )
   expect_equal(
     nitrogen$estimate,
-    apply(totals * ratio * population_draws(nitrogen_nereo_fit), 2, stats::median)
+    apply(
+      totals * ratio * population_draws(nitrogen_nereo_fit),
+      2,
+      stats::median
+    )
   )
   expect_identical(attr(nitrogen, "kb_response"), "nitrogen_biomass_kg")
 })
 
 test_that("sums are taken on the draws, not the summaries", {
   fit <- cover_calibration_nereo_fit
-  p <- kb_predict_biomass_canopy(fit, surveys(), pool_by = "region", sig_fig = 10)
+  p <- kb_predict_biomass_canopy(
+    fit,
+    surveys(),
+    pool_by = "region",
+    sig_fig = 10
+  )
   expect_named(p, c("region", "biomass_kg", "estimate", "lower", "upper"))
   expect_identical(attr(p, "kb_group_vars"), "region")
   totals <- canopy_biomass_draws(fit, surveys(), "sample", NULL)
@@ -117,7 +126,12 @@ test_that("missing, invalid, and mismatched inputs error", {
   fit <- cover_calibration_nereo_fit
   expect_snapshot(kb_predict_biomass_canopy(fit), error = TRUE)
   expect_snapshot(
-    kb_predict_biomass_canopy(fit, surveys(), measure = "carbon", wetdry = wetdry_nereo_fit),
+    kb_predict_biomass_canopy(
+      fit,
+      surveys(),
+      measure = "carbon",
+      wetdry = wetdry_nereo_fit
+    ),
     error = TRUE
   )
   expect_snapshot(
@@ -129,11 +143,22 @@ test_that("missing, invalid, and mismatched inputs error", {
     error = TRUE
   )
   expect_error(
-    kb_predict_biomass_canopy(fit, surveys(), wetdry_macro_fit, measure = "dry"),
+    kb_predict_biomass_canopy(
+      fit,
+      surveys(),
+      wetdry_macro_fit,
+      measure = "dry"
+    ),
     "one species"
   )
-  expect_error(kb_predict_biomass_canopy(weight_nereo_fit, surveys()), "kb_fit_cover_calibration")
-  expect_error(kb_predict_biomass_canopy(fit, surveys()[0, ]), "at least one row")
+  expect_error(
+    kb_predict_biomass_canopy(weight_nereo_fit, surveys()),
+    "kb_fit_cover_calibration"
+  )
+  expect_error(
+    kb_predict_biomass_canopy(fit, surveys()[0, ]),
+    "at least one row"
+  )
 })
 
 test_that("pooling by site and year keeps cover_support", {
@@ -150,7 +175,11 @@ test_that("a repeated pool_by column pools as if named once", {
   withr::local_seed(1)
   once <- kb_predict_biomass_canopy(fit, surveys(), pool_by = "region")
   withr::local_seed(1)
-  twice <- kb_predict_biomass_canopy(fit, surveys(), pool_by = c("region", "region"))
+  twice <- kb_predict_biomass_canopy(
+    fit,
+    surveys(),
+    pool_by = c("region", "region")
+  )
   expect_identical(twice, once)
 })
 
@@ -161,8 +190,10 @@ test_that("repeated maps of a site-year are averaged before pooling", {
   maps$flight <- c("1", "2", "1", "1")
   totals <- canopy_biomass_draws(fit, maps, "average", NULL)
   by_site_year <- kb_predict_biomass_canopy(
-    fit, maps,
-    new_levels = "average", pool_by = c("site", "year")
+    fit,
+    maps,
+    new_levels = "average",
+    pool_by = c("site", "year")
   )
   repeated <- by_site_year$site == maps$site[1]
   expect_equal(
@@ -170,15 +201,22 @@ test_that("repeated maps of a site-year are averaged before pooling", {
     (totals[, 1] + totals[, 2]) / 2,
     ignore_attr = TRUE
   )
-  by_year <- kb_predict_biomass_canopy(fit, maps, new_levels = "average", pool_by = "year")
+  by_year <- kb_predict_biomass_canopy(
+    fit,
+    maps,
+    new_levels = "average",
+    pool_by = "year"
+  )
   expect_equal(
     posterior::draws_of(by_year$biomass_kg)[, 1],
     (totals[, 1] + totals[, 2]) / 2 + totals[, 3] + totals[, 4],
     ignore_attr = TRUE
   )
   by_flight <- kb_predict_biomass_canopy(
-    fit, maps,
-    new_levels = "average", pool_by = c("site", "year", "flight")
+    fit,
+    maps,
+    new_levels = "average",
+    pool_by = c("site", "year", "flight")
   )
   expect_equal(nrow(by_flight), 4L)
   expect_setequal(
@@ -190,8 +228,11 @@ test_that("repeated maps of a site-year are averaged before pooling", {
 test_that("high tides give finite, non-negative totals capped at the classified area", {
   fit <- cover_calibration_nereo_fit
   rows <- data.frame(
-    site = fitted_sites(fit), year = "2025", canopy_area_m2 = 100,
-    canopy_tide_height_m = c(0, 2, 3.5, 5), classified_area_m2 = 400
+    site = fitted_sites(fit),
+    year = "2025",
+    canopy_area_m2 = 100,
+    canopy_tide_height_m = c(0, 2, 3.5, 5),
+    classified_area_m2 = 400
   )
   expect_warning(
     p <- kb_predict_biomass_canopy(fit, rows, new_levels = "average"),
@@ -217,13 +258,17 @@ test_that("high tides give finite, non-negative totals capped at the classified 
 test_that("a numeric year matches the fitted year and pools as character", {
   withr::local_seed(1)
   character_year <- kb_predict_biomass_canopy(
-    cover_calibration_nereo_fit, surveys(),
-    new_levels = "average", pool_by = "year"
+    cover_calibration_nereo_fit,
+    surveys(),
+    new_levels = "average",
+    pool_by = "year"
   )
   withr::local_seed(1)
   numeric_year <- kb_predict_biomass_canopy(
-    cover_calibration_nereo_fit, transform(surveys(), year = 2025),
-    new_levels = "average", pool_by = "year"
+    cover_calibration_nereo_fit,
+    transform(surveys(), year = 2025),
+    new_levels = "average",
+    pool_by = "year"
   )
   expect_identical(numeric_year$year, "2025")
   expect_equal(numeric_year$biomass_kg, character_year$biomass_kg)
@@ -235,7 +280,11 @@ test_that("canopy biomass predictions match their snapshots", {
     "nereo"
   )
   expect_snapshot_data(
-    kb_predict_biomass_canopy(cover_calibration_nereo_fit, surveys(), pool_by = "region"),
+    kb_predict_biomass_canopy(
+      cover_calibration_nereo_fit,
+      surveys(),
+      pool_by = "region"
+    ),
     "nereo-region"
   )
 })
@@ -248,6 +297,10 @@ test_that("maps of a site-year covering different areas warn", {
     "classified_area_m2"
   )
   expect_no_warning(
-    kb_predict_biomass_canopy(cover_calibration_nereo_fit, surveys()[c(1, 1), ], pool_by = "year")
+    kb_predict_biomass_canopy(
+      cover_calibration_nereo_fit,
+      surveys()[c(1, 1), ],
+      pool_by = "year"
+    )
   )
 })

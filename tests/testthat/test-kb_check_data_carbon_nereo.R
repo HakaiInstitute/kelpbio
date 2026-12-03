@@ -6,7 +6,10 @@ test_that("valid nereo carbon data passes invisibly", {
 
 test_that("a missing column, a zero mass, and carbon above the sample mass error", {
   good <- data.frame(sample_mass_mg = 2.5, carbon_mass_ug = 650)
-  expect_snapshot(kb_check_data_carbon_nereo(good["sample_mass_mg"]), error = TRUE)
+  expect_snapshot(
+    kb_check_data_carbon_nereo(good["sample_mass_mg"]),
+    error = TRUE
+  )
   bad <- good
   bad$carbon_mass_ug <- 0
   expect_snapshot(kb_check_data_carbon_nereo(bad), error = TRUE)
@@ -20,7 +23,10 @@ test_that("a missing column, a zero mass, and carbon above the sample mass error
 })
 
 test_that("an implausible carbon fraction warns and the data still pass", {
-  data <- data.frame(sample_mass_mg = c(2.5, 2.5), carbon_mass_ug = c(650, 1500))
+  data <- data.frame(
+    sample_mass_mg = c(2.5, 2.5),
+    carbon_mass_ug = c(650, 1500)
+  )
   expect_warning(
     out <- kb_check_data_carbon_nereo(data),
     "1 sample in `data` has a carbon fraction outside 0.10 to 0.50"

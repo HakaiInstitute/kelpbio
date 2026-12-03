@@ -21,7 +21,10 @@ test_that("a supplied predictor sequence is used for either species", {
     kb_new_data(weight_nereo_fit, diameter_mm = c(25, 50, 75))$diameter_mm,
     c(25, 50, 75)
   )
-  expect_equal(kb_new_data(weight_macro_fit, fronds = c(2, 5, 10))$fronds, c(2, 5, 10))
+  expect_equal(
+    kb_new_data(weight_macro_fit, fronds = c(2, 5, 10))$fronds,
+    c(2, 5, 10)
+  )
 })
 
 test_that("a single predictor value gives one row per group", {
@@ -47,8 +50,14 @@ test_that("a cover grid is unit-plot surveys over cover from 0 to 1", {
   expect_true(all(grid$plot_area_m2 == 1 & grid$canopy_tide_height_m == 0))
   expect_true(attr(grid, "kb_curve"))
   expect_error(kb_new_data(cover_calibration_nereo_fit, cover = 1.5), "cover")
-  expect_error(kb_new_data(cover_calibration_nereo_fit, cover = NA_real_), "cover")
-  expect_error(kb_new_data(cover_calibration_nereo_fit, diameter_mm = 30), "cover")
+  expect_error(
+    kb_new_data(cover_calibration_nereo_fit, cover = NA_real_),
+    "cover"
+  )
+  expect_error(
+    kb_new_data(cover_calibration_nereo_fit, diameter_mm = 30),
+    "cover"
+  )
 })
 
 test_that("kb_new_data rejects a bad by, predictor, or model", {
@@ -60,7 +69,12 @@ test_that("kb_new_data rejects a bad by, predictor, or model", {
 })
 
 test_that("grouping levels supplied in ... are crossed into the grid", {
-  grid <- kb_new_data(weight_nereo_fit, by = "site", diameter_mm = 40, year = 2021)
+  grid <- kb_new_data(
+    weight_nereo_fit,
+    by = "site",
+    diameter_mm = 40,
+    year = 2021
+  )
   expect_named(grid, c("site", "year", "diameter_mm"))
   expect_identical(nrow(grid), length(weight_nereo_fit$meta$site_levels))
   expect_true(all(grid$year == "2021"))
@@ -77,23 +91,37 @@ test_that("errors from ... name kb_new_data()", {
     quote(kb_new_data)
   )
   expect_identical(
-    expect_error(kb_new_data(cover_calibration_nereo_fit, cover = 1.5))$call[[1]],
+    expect_error(kb_new_data(cover_calibration_nereo_fit, cover = 1.5))$call[[
+      1
+    ]],
     quote(kb_new_data)
   )
-  expect_snapshot(error = TRUE, kb_new_data(weight_nereo_fit, by = "year", year = 2021))
+  expect_snapshot(
+    error = TRUE,
+    kb_new_data(weight_nereo_fit, by = "year", year = 2021)
+  )
   expect_snapshot(error = TRUE, kb_new_data(weight_nereo_fit, month = 3))
 })
 
 test_that("supplied predictor values are checked like the model's data", {
-  expect_error(kb_new_data(weight_nereo_fit, diameter_mm = -1), "greater than 0")
+  expect_error(
+    kb_new_data(weight_nereo_fit, diameter_mm = -1),
+    "greater than 0"
+  )
   expect_error(kb_new_data(weight_nereo_fit, diameter_mm = Inf), "finite")
   expect_error(kb_new_data(weight_macro_fit, fronds = 2.5), "whole number")
-  expect_error(kb_new_data(cover_calibration_nereo_fit, cover = 1.2), "between 0 and 1")
+  expect_error(
+    kb_new_data(cover_calibration_nereo_fit, cover = 1.2),
+    "between 0 and 1"
+  )
 })
 
 test_that("kb_new_data grids match their snapshots", {
   expect_snapshot_data(kb_new_data(weight_nereo_fit), "weight-nereo-curve")
-  expect_snapshot_data(kb_new_data(cover_calibration_nereo_fit), "cover-nereo-curve")
+  expect_snapshot_data(
+    kb_new_data(cover_calibration_nereo_fit),
+    "cover-nereo-curve"
+  )
   expect_snapshot_data(
     kb_new_data(weight_macro_fit, by = c("site", "year"), fronds = 10),
     "weight-macro-site-year"

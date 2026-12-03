@@ -87,7 +87,11 @@ kb_predict_mean_weight <- function(
   .chk_summary_args(conf_level, estimate, sig_fig)
 
   if (is.null(new_data)) {
-    grid <- dplyr::distinct(tibble::as_tibble(size$data), .data$site, .data$year)
+    grid <- dplyr::distinct(
+      tibble::as_tibble(size$data),
+      .data$site,
+      .data$year
+    )
     grid$site <- factor(as.character(grid$site), levels = size$meta$site_levels)
     grid$year <- factor(as.character(grid$year), levels = size$meta$year_levels)
     grid <- dplyr::arrange(grid, .data$site, .data$year)

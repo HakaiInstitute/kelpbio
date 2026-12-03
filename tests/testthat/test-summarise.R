@@ -149,8 +149,18 @@ test_that("summarise_draws_rows keeps the draws and applies estimate and sig_fig
   expect_identical(out$weight_kg, draws)
   expect_equal(out$estimate, c(9.12, 90))
   expect_equal(out$lower, signif(unname(posterior::quantile2(draws, 0.025)), 3))
-  expect_false("weight_kg" %in% names(summarise_draws_rows(
-    grid, draws, "site", 0.95, max, 3,
-    curve = FALSE, predictor = NULL, response = "weight_kg"
-  )))
+  expect_false(
+    "weight_kg" %in%
+      names(summarise_draws_rows(
+        grid,
+        draws,
+        "site",
+        0.95,
+        max,
+        3,
+        curve = FALSE,
+        predictor = NULL,
+        response = "weight_kg"
+      ))
+  )
 })

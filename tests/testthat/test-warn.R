@@ -1,7 +1,10 @@
 test_that("warn_carbon_fraction counts samples outside 0.10 to 0.50 and keeps them", {
   ok <- data.frame(sample_mass_mg = c(2, 2), carbon_mass_ug = c(500, 700))
   expect_no_warning(warn_tissue_ratio(ok, "carbon", "`d`"))
-  odd <- data.frame(sample_mass_mg = c(2, 2, 2), carbon_mass_ug = c(500, 1200, 100))
+  odd <- data.frame(
+    sample_mass_mg = c(2, 2, 2),
+    carbon_mass_ug = c(500, 1200, 100)
+  )
   expect_snapshot(out <- warn_tissue_ratio(odd, "carbon", "`d`"))
   expect_identical(out, odd)
 })
@@ -9,7 +12,10 @@ test_that("warn_carbon_fraction counts samples outside 0.10 to 0.50 and keeps th
 test_that("warn_nitrogen_fraction counts samples outside 0.002 to 0.05 and keeps them", {
   ok <- data.frame(sample_mass_mg = c(2, 2), nitrogen_mass_ug = c(30, 50))
   expect_no_warning(warn_tissue_ratio(ok, "nitrogen", "`d`"))
-  odd <- data.frame(sample_mass_mg = c(2, 2, 2), nitrogen_mass_ug = c(30, 200, 2))
+  odd <- data.frame(
+    sample_mass_mg = c(2, 2, 2),
+    nitrogen_mass_ug = c(30, 200, 2)
+  )
   expect_snapshot(out <- warn_tissue_ratio(odd, "nitrogen", "`d`"))
   expect_identical(out, odd)
 })
@@ -23,11 +29,26 @@ test_that("warn_dry_wet_ratio counts samples outside 0.02 to 0.5 and keeps them"
 })
 
 test_that("a column in the wrong unit warns, naming it and the expected unit", {
-  expect_snapshot(warn_implausible_units(data.frame(diameter_mm = c(2.5, 3.4, 4)), "`d`"))
-  expect_snapshot(warn_implausible_units(data.frame(weight_kg = c(900, 1200)), "`d`"))
-  expect_snapshot(warn_implausible_units(data.frame(survey_area_m2 = c(4e5, 2e5)), "`d`"))
-  expect_snapshot(warn_implausible_units(data.frame(wet_mass_g = c(4000, 5000)), "`d`"))
-  expect_snapshot(warn_implausible_units(data.frame(canopy_tide_height_m = c(50, 120)), "`d`"))
+  expect_snapshot(warn_implausible_units(
+    data.frame(diameter_mm = c(2.5, 3.4, 4)),
+    "`d`"
+  ))
+  expect_snapshot(warn_implausible_units(
+    data.frame(weight_kg = c(900, 1200)),
+    "`d`"
+  ))
+  expect_snapshot(warn_implausible_units(
+    data.frame(survey_area_m2 = c(4e5, 2e5)),
+    "`d`"
+  ))
+  expect_snapshot(warn_implausible_units(
+    data.frame(wet_mass_g = c(4000, 5000)),
+    "`d`"
+  ))
+  expect_snapshot(warn_implausible_units(
+    data.frame(canopy_tide_height_m = c(50, 120)),
+    "`d`"
+  ))
   expect_warning(
     warn_implausible_units(data.frame(plot_area_m2 = c(2e6, 3e6)), "`d`"),
     "unusually large for square metres"
@@ -55,7 +76,10 @@ test_that("plausible, empty, and all-NA columns do not warn", {
       "`d`"
     )
   )
-  expect_no_warning(warn_implausible_units(data.frame(diameter_mm = numeric(0)), "`d`"))
+  expect_no_warning(warn_implausible_units(
+    data.frame(diameter_mm = numeric(0)),
+    "`d`"
+  ))
   expect_no_warning(warn_implausible_units(data.frame(weight_kg = NA), "`d`"))
 })
 
@@ -70,7 +94,10 @@ test_that("a site area in hectares warns", {
     warn_implausible_units(data.frame(classified_area_m2 = c(5, 8)), "`d`"),
     "classified_area_m2"
   )
-  expect_no_warning(warn_implausible_units(data.frame(classified_area_m2 = 5e4), "`d`"))
+  expect_no_warning(warn_implausible_units(
+    data.frame(classified_area_m2 = 5e4),
+    "`d`"
+  ))
 })
 
 fit_with <- function(...) list(data = data.frame(...))
@@ -88,7 +115,11 @@ test_that("values within twice the fitted range do not warn", {
 })
 
 test_that("a column without a unit gets no unit hint", {
-  expect_snapshot(warn_outside_range(fit_with(fronds = c(1, 20)), 100, "fronds"))
+  expect_snapshot(warn_outside_range(
+    fit_with(fronds = c(1, 20)),
+    100,
+    "fronds"
+  ))
 })
 
 test_that("nothing is compared for a fit with no observations", {
@@ -115,7 +146,10 @@ test_that("maps of a site-year covering different areas warn", {
 })
 
 test_that("rows with canopy above 2 m tide warn", {
-  d <- data.frame(canopy_area_m2 = c(10, 10, 10, 0, 10), canopy_tide_height_m = c(2.5, 5, 2, 5, -0.5))
+  d <- data.frame(
+    canopy_area_m2 = c(10, 10, 10, 0, 10),
+    canopy_tide_height_m = c(2.5, 5, 2, 5, -0.5)
+  )
   expect_snapshot(warn_high_tide(d, "`d`", rows = "row"))
   expect_snapshot(warn_high_tide(d[1, ], "`d`", rows = "survey"))
   expect_no_warning(warn_high_tide(d[3:5, ], "`d`", rows = "row"))

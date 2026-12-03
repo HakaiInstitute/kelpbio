@@ -708,7 +708,10 @@ kb_predict_carbon(kb_fit_carbon_macro(data_carbon_sim_macro))
 
 str(data_survey_in_situ_sim_nereo)
 kb_check_data_survey_in_situ(data_survey_in_situ_sim_nereo)
-kb_check_data_survey_in_situ(data_survey_in_situ_sim_macro, data_size_census_sim_macro)
+kb_check_data_survey_in_situ(
+  data_survey_in_situ_sim_macro,
+  data_size_census_sim_macro
+)
 kb_check_data_size_census_macro(data_size_census_sim_macro)
 # a numeric year is accepted; a repeated survey_id, or a tally next to a size
 # census: errors
@@ -720,7 +723,10 @@ try(kb_check_data_survey_in_situ(rbind(
   data_survey_in_situ_sim_nereo,
   data_survey_in_situ_sim_nereo[1, ]
 )))
-try(kb_check_data_survey_in_situ(data_survey_in_situ_sim_nereo, data_size_census_sim_macro))
+try(kb_check_data_survey_in_situ(
+  data_survey_in_situ_sim_nereo,
+  data_size_census_sim_macro
+))
 
 # mean plant weight of each site-year from the weight and size fits; new
 # site-years are sampled by default (every row is a particular site-year)
@@ -933,9 +939,21 @@ kb_predict_biomass_canopy(fit_cv, data_survey_canopy_sim_nereo)
 kb_predict_biomass_canopy(fit_cv, data_survey_canopy_sim_nereo) |>
   kb_plot_predictions()
 # totals summed on the draws: by region, by year, and over all rows
-kb_predict_biomass_canopy(fit_cv, data_survey_canopy_sim_nereo, pool_by = "region")
-kb_predict_biomass_canopy(fit_cv, data_survey_canopy_sim_nereo, pool_by = "year")
-kb_predict_biomass_canopy(fit_cv, data_survey_canopy_sim_nereo, pool_by = character(0))
+kb_predict_biomass_canopy(
+  fit_cv,
+  data_survey_canopy_sim_nereo,
+  pool_by = "region"
+)
+kb_predict_biomass_canopy(
+  fit_cv,
+  data_survey_canopy_sim_nereo,
+  pool_by = "year"
+)
+kb_predict_biomass_canopy(
+  fit_cv,
+  data_survey_canopy_sim_nereo,
+  pool_by = character(0)
+)
 # carbon stock (kg C) by year, from the wet/dry and carbon fits; the fits must
 # have the same number of draws, so this uses the bundled calibration pre-fit
 # (fit_cv has the default 4000 draws, the bundled pre-fits 1500)

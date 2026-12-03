@@ -16,7 +16,16 @@ test_that("kb_fit_size_nereo returns a correctly-structured object", {
   expect_named(fit, c("draws", "diagnostics", "data", "meta"))
   expect_setequal(
     posterior::variables(fit$draws),
-    c("intercept", "shape", "sd_site", "sd_year", "sd_site_year", "site_effect", "year_effect", "site_year_effect")
+    c(
+      "intercept",
+      "shape",
+      "sd_site",
+      "sd_year",
+      "sd_site_year",
+      "site_effect",
+      "year_effect",
+      "site_year_effect"
+    )
   )
   expect_equal(niterations(fit), 100L)
 })
@@ -45,7 +54,10 @@ test_that("single-year data fit the site:year effect with an aliasing warning", 
 
 test_that("prior_only switches the likelihood off in the Stan data", {
   expect_identical(capture_stan_data(size_nereo_fit)$stan_data$prior_only, 0L)
-  expect_identical(capture_stan_data(size_nereo_fit, prior_only = TRUE)$stan_data$prior_only, 1L)
+  expect_identical(
+    capture_stan_data(size_nereo_fit, prior_only = TRUE)$stan_data$prior_only,
+    1L
+  )
 })
 
 test_that("zero-row data is accepted under prior_only", {

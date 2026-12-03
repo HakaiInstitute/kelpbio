@@ -2,7 +2,10 @@ test_that("build_by_grid spans the observed predictor range by default", {
   grid <- build_by_grid(weight_nereo_fit, character(0))
   expect_named(grid, "diameter_mm")
   expect_equal(nrow(grid), 30L)
-  expect_equal(range(grid$diameter_mm), range(weight_nereo_fit$data$diameter_mm))
+  expect_equal(
+    range(grid$diameter_mm),
+    range(weight_nereo_fit$data$diameter_mm)
+  )
 })
 
 test_that("a default frond sequence takes whole numbers", {
@@ -32,7 +35,10 @@ test_that("build_by_grid orders rows by the fit's level order", {
 
 test_that("build_by_grid crosses only the observed site-year combinations", {
   grid <- build_by_grid(weight_nereo_fit, c("site", "year"), values = 30)
-  observed <- unique(paste(weight_nereo_fit$data$site, weight_nereo_fit$data$year))
+  observed <- unique(paste(
+    weight_nereo_fit$data$site,
+    weight_nereo_fit$data$year
+  ))
   expect_setequal(unique(paste(grid$site, grid$year)), observed)
 })
 

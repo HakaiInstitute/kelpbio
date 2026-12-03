@@ -122,7 +122,11 @@ print.kb_predictions <- function(x, ...) {
   gv <- attr(x, "kb_group_vars", exact = TRUE)
   by <- if (length(gv)) paste0(" | by: ", paste(gv, collapse = ", ")) else ""
   predictor <- attr(x, "kb_predictor", exact = TRUE)
-  predictor <- if (is.null(predictor)) "" else paste0(" predictor: ", predictor, " |")
+  predictor <- if (is.null(predictor)) {
+    ""
+  } else {
+    paste0(" predictor: ", predictor, " |")
+  }
   cli::cat_line(
     cli::format_inline("{.cls kb_predictions}"),
     predictor,

@@ -7,7 +7,11 @@ test_that("posterior_linpred returns the log-scale linear predictor", {
 
 test_that("transform = TRUE is exp of the log-scale linear predictor", {
   nd <- data.frame(diameter_mm = c(20, 40))
-  lp <- posterior_linpred(weight_nereo_fit, new_data = nd, new_levels = "average")
+  lp <- posterior_linpred(
+    weight_nereo_fit,
+    new_data = nd,
+    new_levels = "average"
+  )
   lpt <- posterior_linpred(
     weight_nereo_fit,
     transform = TRUE,
@@ -19,7 +23,10 @@ test_that("transform = TRUE is exp of the log-scale linear predictor", {
 })
 
 test_that("errors name posterior_linpred()", {
-  err <- expect_error(posterior_linpred(weight_nereo_fit, data.frame(diameter_mm = -1)))
+  err <- expect_error(posterior_linpred(
+    weight_nereo_fit,
+    data.frame(diameter_mm = -1)
+  ))
   expect_identical(err$call[[1]], quote(posterior_linpred))
   err <- expect_error(posterior_linpred(weight_nereo_fit, NULL, 1))
   expect_identical(err$call[[1]], quote(posterior_linpred))

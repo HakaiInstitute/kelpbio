@@ -6,7 +6,10 @@ test_that("valid nereo nitrogen data passes invisibly", {
 
 test_that("a missing column, a zero mass, and nitrogen above the sample mass error", {
   good <- data.frame(sample_mass_mg = 2.5, nitrogen_mass_ug = 48)
-  expect_snapshot(kb_check_data_nitrogen_nereo(good["sample_mass_mg"]), error = TRUE)
+  expect_snapshot(
+    kb_check_data_nitrogen_nereo(good["sample_mass_mg"]),
+    error = TRUE
+  )
   bad <- good
   bad$nitrogen_mass_ug <- 0
   expect_snapshot(kb_check_data_nitrogen_nereo(bad), error = TRUE)
@@ -20,7 +23,10 @@ test_that("a missing column, a zero mass, and nitrogen above the sample mass err
 })
 
 test_that("an implausible nitrogen fraction warns and the data still pass", {
-  data <- data.frame(sample_mass_mg = c(2.5, 2.5), nitrogen_mass_ug = c(48, 200))
+  data <- data.frame(
+    sample_mass_mg = c(2.5, 2.5),
+    nitrogen_mass_ug = c(48, 200)
+  )
   expect_warning(
     out <- kb_check_data_nitrogen_nereo(data),
     "1 sample in `data` has a nitrogen fraction outside 0.002 to 0.05"

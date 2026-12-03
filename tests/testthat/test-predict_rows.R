@@ -8,8 +8,14 @@ test_that("errors from the shared checks name the prediction verb", {
 })
 
 test_that("the model verbs add a support column for rows with site and year", {
-  rows <- data.frame(site = c(fitted_sites(weight_nereo_fit), "new"), year = "2025")
-  weight <- kb_predict_weight(weight_nereo_fit, transform(rows, diameter_mm = 40))
+  rows <- data.frame(
+    site = c(fitted_sites(weight_nereo_fit), "new"),
+    year = "2025"
+  )
+  weight <- kb_predict_weight(
+    weight_nereo_fit,
+    transform(rows, diameter_mm = 40)
+  )
   expect_identical(
     weight$weight_support,
     data_support(weight_nereo_fit, rows$site, rows$year)
@@ -29,6 +35,9 @@ test_that("the model verbs add a support column for rows with site and year", {
     )
   )
   expect_identical(cover$cover_support, "site, year")
-  site_only <- kb_predict_weight(weight_nereo_fit, data.frame(site = "new", diameter_mm = 40))
+  site_only <- kb_predict_weight(
+    weight_nereo_fit,
+    data.frame(site = "new", diameter_mm = 40)
+  )
   expect_false("weight_support" %in% names(site_only))
 })

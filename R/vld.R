@@ -15,7 +15,12 @@
 }
 
 .vld_same_ndraws <- function(fits) {
-  length(unique(vapply(fits, function(f) posterior::ndraws(f$draws), numeric(1)))) == 1L
+  length(unique(vapply(
+    fits,
+    function(f) posterior::ndraws(f$draws),
+    numeric(1)
+  ))) ==
+    1L
 }
 
 .vld_representative_site <- function(representative_site, site_levels) {
@@ -36,7 +41,11 @@
   !is.null(nms) &&
     all(nms %in% fits) &&
     !anyDuplicated(nms) &&
-    all(vapply(representative_site, function(x) is.null(x) || is.character(x), logical(1)))
+    all(vapply(
+      representative_site,
+      function(x) is.null(x) || is.character(x),
+      logical(1)
+    ))
 }
 
 .vld_new_data_weight_nereo <- function(x) {
@@ -154,7 +163,9 @@
 # The survey columns of cover calibration data and new_data.
 .vld_cover_survey <- function(x) {
   is.data.frame(x) &&
-    all(c("canopy_area_m2", "plot_area_m2", "canopy_tide_height_m") %in% names(x)) &&
+    all(
+      c("canopy_area_m2", "plot_area_m2", "canopy_tide_height_m") %in% names(x)
+    ) &&
     is.numeric(x$canopy_area_m2) &&
     !anyNA(x$canopy_area_m2) &&
     .vld_finite(x$canopy_area_m2) &&

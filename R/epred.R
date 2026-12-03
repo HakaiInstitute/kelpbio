@@ -17,7 +17,12 @@
 
 # Normal on log weight: exp(lp) is the median; the mean adds sd_residual^2 / 2.
 #' @export
-.epred.kb_fit_weight_nereo <- function(fit, lp, expectation = TRUE, grid = NULL) {
+.epred.kb_fit_weight_nereo <- function(
+  fit,
+  lp,
+  expectation = TRUE,
+  grid = NULL
+) {
   if (!expectation) {
     return(exp(lp))
   }
@@ -47,7 +52,12 @@
 # The Gamma mean, times the probability that the plot holds plants where the
 # fit has the presence part.
 #' @export
-.epred.kb_fit_cover_calibration <- function(fit, lp, expectation = TRUE, grid = NULL) {
+.epred.kb_fit_cover_calibration <- function(
+  fit,
+  lp,
+  expectation = TRUE,
+  grid = NULL
+) {
   if (!expectation || !.presence_on(fit)) {
     return(exp(lp))
   }

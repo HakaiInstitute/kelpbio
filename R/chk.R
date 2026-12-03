@@ -47,7 +47,10 @@
   }
   chk::chk_data(x, x_name = x_name)
   chk::chk_superset(names(x), "diameter_mm", x_name = x_name)
-  .chk_positive_measure(x$diameter_mm, x_name = column_xname(x_name, "diameter_mm"))
+  .chk_positive_measure(
+    x$diameter_mm,
+    x_name = column_xname(x_name, "diameter_mm")
+  )
 }
 
 .chk_positive_measure <- function(x, x_name = deparse(substitute(x))) {
@@ -145,7 +148,11 @@
   if (.vld_same_species(fits)) {
     return(invisible(fits))
   }
-  species <- vapply(fits, function(f) .species_label(f$meta$species), character(1))
+  species <- vapply(
+    fits,
+    function(f) .species_label(f$meta$species),
+    character(1)
+  )
   cli::cli_abort(
     c(
       "The fits must be of one species.",
@@ -181,7 +188,12 @@
     .chk_kb_fit(fits$carbon, "kb_fit_carbon", x_name = "carbon", call = call)
   }
   if (!is.null(fits$nitrogen)) {
-    .chk_kb_fit(fits$nitrogen, "kb_fit_nitrogen", x_name = "nitrogen", call = call)
+    .chk_kb_fit(
+      fits$nitrogen,
+      "kb_fit_nitrogen",
+      x_name = "nitrogen",
+      call = call
+    )
   }
   .chk_same_species(fits, call = call)
   .chk_same_ndraws(fits, call = call)
@@ -451,7 +463,10 @@
   bad <- setdiff(nms, c(predictor, .group_vars()))
   if (length(bad)) {
     cli::cli_abort(
-      c("A {fit$meta$species} {.cls {class(fit)[2]}} grid has no column {.arg {bad}}.", i = hint),
+      c(
+        "A {fit$meta$species} {.cls {class(fit)[2]}} grid has no column {.arg {bad}}.",
+        i = hint
+      ),
       call = call
     )
   }
@@ -471,7 +486,11 @@
     chk::chk_not_empty(dots[[predictor]], x_name = x_name)
     chk::chk_not_any_na(dots[[predictor]], x_name = x_name)
     if (!is.null(fit$meta$predictor_range)) {
-      chk::chk_range(dots[[predictor]], fit$meta$predictor_range, x_name = x_name)
+      chk::chk_range(
+        dots[[predictor]],
+        fit$meta$predictor_range,
+        x_name = x_name
+      )
     } else if (identical(predictor, "fronds")) {
       .chk_frond_count(dots[[predictor]], x_name)
     } else {
@@ -615,7 +634,10 @@
   chk::chk_not_any_na(x$canopy_area_m2, x_name = nm)
   .chk_finite(x$canopy_area_m2, nm)
   chk::chk_gte(x$canopy_area_m2, value = 0, x_name = nm)
-  .chk_positive_measure(x$plot_area_m2, x_name = column_xname(x_name, "plot_area_m2"))
+  .chk_positive_measure(
+    x$plot_area_m2,
+    x_name = column_xname(x_name, "plot_area_m2")
+  )
   if (any(x$canopy_area_m2 > x$plot_area_m2)) {
     cli::cli_abort(c(
       "{nm} must not exceed {.field plot_area_m2}.",
@@ -637,7 +659,11 @@
 
 # The calibration data shared by both species: survey biomass from
 # kb_predict_biomass_in_situ() with each survey's plot cover on its row.
-.chk_cover_calibration_data <- function(data, x_name, call = rlang::caller_env()) {
+.chk_cover_calibration_data <- function(
+  data,
+  x_name,
+  call = rlang::caller_env()
+) {
   chk::chk_data(data, x_name = x_name)
   hint <- "Use the output of {.fn kb_predict_biomass_in_situ} with its defaults: wet biomass per m\u00b2, one row per survey."
   if (!"biomass_kg_m2" %in% names(data)) {
@@ -648,7 +674,10 @@
   }
   if (!posterior::is_rvar(data$biomass_kg_m2)) {
     cli::cli_abort(
-      c("{column_xname(x_name, 'biomass_kg_m2')} must be a column of draws.", i = hint),
+      c(
+        "{column_xname(x_name, 'biomass_kg_m2')} must be a column of draws.",
+        i = hint
+      ),
       call = call
     )
   }
@@ -795,7 +824,11 @@
   cli::cli_abort("{x_name} must not have missing values.")
 }
 
-.chk_census_join <- function(size_census, survey, x_name = deparse(substitute(size_census))) {
+.chk_census_join <- function(
+  size_census,
+  survey,
+  x_name = deparse(substitute(size_census))
+) {
   if (.vld_census_join(size_census, survey)) {
     return(invisible(size_census))
   }
@@ -850,7 +883,11 @@
 # column.
 .chk_size_census_data <- function(data, size, x_name) {
   chk::chk_data(data, x_name = x_name)
-  dataset <- if (identical(size, "fronds")) "size_census_macro" else "size_census_nereo"
+  dataset <- if (identical(size, "fronds")) {
+    "size_census_macro"
+  } else {
+    "size_census_nereo"
+  }
   chk::chk_superset(names(data), data_column_names(dataset), x_name = x_name)
   .chk_group_columns(data, x_name, "survey_id")
   if (identical(size, "fronds")) {
@@ -909,7 +946,11 @@
     return(invisible(x))
   }
   chk::chk_data(x, x_name = x_name)
-  chk::chk_superset(names(x), data_column_names("survey_canopy"), x_name = x_name)
+  chk::chk_superset(
+    names(x),
+    data_column_names("survey_canopy"),
+    x_name = x_name
+  )
   nm <- column_xname(x_name, "canopy_area_m2")
   chk::chk_numeric(x$canopy_area_m2, x_name = nm)
   chk::chk_not_any_na(x$canopy_area_m2, x_name = nm)
@@ -943,7 +984,12 @@
   ))
 }
 
-.chk_pool_by <- function(pool_by, data, data_name = "new_data", call = rlang::caller_env()) {
+.chk_pool_by <- function(
+  pool_by,
+  data,
+  data_name = "new_data",
+  call = rlang::caller_env()
+) {
   if (.vld_pool_by(pool_by, data)) {
     return(invisible(pool_by))
   }
@@ -977,13 +1023,19 @@
     return(invisible(NULL))
   }
   if (measure %in% c("dry", "carbon", "nitrogen") && is.null(wetdry)) {
-    cli::cli_abort("{.arg wetdry} is required for {measure} biomass.", call = call)
+    cli::cli_abort(
+      "{.arg wetdry} is required for {measure} biomass.",
+      call = call
+    )
   }
   if (measure == "carbon" && is.null(carbon)) {
     cli::cli_abort("{.arg carbon} is required for carbon biomass.", call = call)
   }
   if (measure == "nitrogen" && is.null(nitrogen)) {
-    cli::cli_abort("{.arg nitrogen} is required for nitrogen biomass.", call = call)
+    cli::cli_abort(
+      "{.arg nitrogen} is required for nitrogen biomass.",
+      call = call
+    )
   }
   if (!is.null(wetdry)) {
     .chk_kb_fit(wetdry, "kb_fit_wetdry", call = call)
@@ -1037,7 +1089,12 @@
   )
 }
 
-.chk_log_axis <- function(log_axis, predictions, x, call = rlang::caller_env()) {
+.chk_log_axis <- function(
+  log_axis,
+  predictions,
+  x,
+  call = rlang::caller_env()
+) {
   if (.vld_log_axis(log_axis, predictions, x)) {
     return(invisible(log_axis))
   }
@@ -1096,19 +1153,25 @@
   }
   extra <- setdiff(names(priors), names(defaults))
   if (length(extra)) {
-    cli::cli_abort(c(
-      "Unknown prior{?s} in {.arg priors}: {.field {extra}}.",
-      i = "Valid entries are {.field {names(defaults)}}."
-    ), call = call)
+    cli::cli_abort(
+      c(
+        "Unknown prior{?s} in {.arg priors}: {.field {extra}}.",
+        i = "Valid entries are {.field {names(defaults)}}."
+      ),
+      call = call
+    )
   }
   for (nm in names(priors)) {
     family <- class(defaults[[nm]])[1]
     if (!inherits(priors[[nm]], family)) {
-      cli::cli_abort(c(
-        "Prior {.field {nm}} has the wrong family.",
-        i = "Expected {.cls {family}}, not {.cls {class(priors[[nm]])[1]}}.",
-        i = "The prior family is fixed; a family change needs a different model."
-      ), call = call)
+      cli::cli_abort(
+        c(
+          "Prior {.field {nm}} has the wrong family.",
+          i = "Expected {.cls {family}}, not {.cls {class(priors[[nm]])[1]}}.",
+          i = "The prior family is fixed; a family change needs a different model."
+        ),
+        call = call
+      )
     }
   }
 }

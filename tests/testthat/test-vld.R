@@ -21,7 +21,10 @@ test_that(".vld_representative_site_fits accepts a vector or a list naming the f
   expect_true(.vld_representative_site_fits(NULL, fits))
   expect_true(.vld_representative_site_fits("a", fits))
   expect_true(.vld_representative_site_fits(list(weight = "a"), fits))
-  expect_true(.vld_representative_site_fits(list(weight = "a", size = NULL), fits))
+  expect_true(.vld_representative_site_fits(
+    list(weight = "a", size = NULL),
+    fits
+  ))
   expect_false(.vld_representative_site_fits(list("a"), fits))
   expect_false(.vld_representative_site_fits(list(wetdry = "a"), fits))
   repeated <- stats::setNames(list("a", "b"), c("weight", "weight"))
@@ -69,7 +72,10 @@ test_that(".vld_progress_dir rejects a directory that cannot be written to", {
   d <- withr::local_tempdir()
   Sys.chmod(d, "0555")
   withr::defer(Sys.chmod(d, "0755"))
-  skip_if(file.access(d, mode = 2L) == 0L, "running with write access to every directory")
+  skip_if(
+    file.access(d, mode = 2L) == 0L,
+    "running with write access to every directory"
+  )
   expect_false(.vld_progress_dir(d))
 })
 
@@ -89,8 +95,14 @@ test_that(".vld_frond_reaches_1m rejects plants with no frond at 1 m", {
 })
 
 test_that(".vld_kb_fit with class kb_fit_cover_calibration recognises a calibration fit", {
-  expect_true(.vld_kb_fit(cover_calibration_nereo_fit, "kb_fit_cover_calibration"))
-  expect_true(.vld_kb_fit(cover_calibration_macro_fit, "kb_fit_cover_calibration"))
+  expect_true(.vld_kb_fit(
+    cover_calibration_nereo_fit,
+    "kb_fit_cover_calibration"
+  ))
+  expect_true(.vld_kb_fit(
+    cover_calibration_macro_fit,
+    "kb_fit_cover_calibration"
+  ))
   expect_false(.vld_kb_fit(size_nereo_fit, "kb_fit_cover_calibration"))
   expect_false(.vld_kb_fit(1, "kb_fit_cover_calibration"))
 })
@@ -124,12 +136,19 @@ test_that(".vld_same_species and .vld_same_ndraws compare fits", {
 
 
 test_that(".vld_kb_fit with class kb_fit_cover_calibration recognises a cover calibration fit", {
-  expect_true(.vld_kb_fit(cover_calibration_nereo_fit, "kb_fit_cover_calibration"))
+  expect_true(.vld_kb_fit(
+    cover_calibration_nereo_fit,
+    "kb_fit_cover_calibration"
+  ))
   expect_false(.vld_kb_fit(carbon_nereo_fit, "kb_fit_cover_calibration"))
 })
 
 test_that(".vld_cover_survey accepts zero canopy within the plot", {
-  good <- data.frame(canopy_area_m2 = c(0, 40), plot_area_m2 = 200, canopy_tide_height_m = -0.3)
+  good <- data.frame(
+    canopy_area_m2 = c(0, 40),
+    plot_area_m2 = 200,
+    canopy_tide_height_m = -0.3
+  )
   expect_true(.vld_cover_survey(good))
   expect_false(.vld_cover_survey(transform(good, canopy_area_m2 = 300)))
   expect_false(.vld_cover_survey(transform(good, plot_area_m2 = 0)))
@@ -139,7 +158,11 @@ test_that(".vld_cover_survey accepts zero canopy within the plot", {
 })
 
 test_that(".vld_cover_survey checks biomass_sd_kg_m2 where present", {
-  good <- data.frame(canopy_area_m2 = 40, plot_area_m2 = 200, canopy_tide_height_m = 0.5)
+  good <- data.frame(
+    canopy_area_m2 = 40,
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 0.5
+  )
   expect_true(.vld_cover_survey(transform(good, biomass_sd_kg_m2 = 0)))
   expect_false(.vld_cover_survey(transform(good, biomass_sd_kg_m2 = -1)))
   expect_false(.vld_cover_survey(transform(good, biomass_sd_kg_m2 = NA_real_)))
@@ -153,8 +176,18 @@ test_that(".vld_census_size needs the weight fit's predictor", {
 test_that(".vld_measure_fits needs the conversion fits the measure uses", {
   expect_true(.vld_measure_fits("wet", NULL, NULL, NULL))
   expect_true(.vld_measure_fits("dry", wetdry_nereo_fit, NULL, NULL))
-  expect_true(.vld_measure_fits("carbon", wetdry_nereo_fit, carbon_nereo_fit, NULL))
-  expect_true(.vld_measure_fits("nitrogen", wetdry_nereo_fit, NULL, nitrogen_nereo_fit))
+  expect_true(.vld_measure_fits(
+    "carbon",
+    wetdry_nereo_fit,
+    carbon_nereo_fit,
+    NULL
+  ))
+  expect_true(.vld_measure_fits(
+    "nitrogen",
+    wetdry_nereo_fit,
+    NULL,
+    nitrogen_nereo_fit
+  ))
   expect_false(.vld_measure_fits("dry", NULL, NULL, NULL))
   expect_false(.vld_measure_fits("carbon", wetdry_nereo_fit, NULL, NULL))
   expect_false(.vld_measure_fits("nitrogen", wetdry_nereo_fit, NULL, NULL))
@@ -164,10 +197,17 @@ test_that(".vld_measure_fits needs the conversion fits the measure uses", {
 
 test_that(".vld_canopy_maps needs canopy, tide, site, year, and a large enough classified area", {
   good <- data.frame(
-    site = "a", year = "2020", canopy_area_m2 = 100, canopy_tide_height_m = 0.5, classified_area_m2 = 1e4
+    site = "a",
+    year = "2020",
+    canopy_area_m2 = 100,
+    canopy_tide_height_m = 0.5,
+    classified_area_m2 = 1e4
   )
   expect_true(.vld_canopy_maps(good))
-  expect_false(.vld_canopy_maps(good[setdiff(names(good), "classified_area_m2")]))
+  expect_false(.vld_canopy_maps(good[setdiff(
+    names(good),
+    "classified_area_m2"
+  )]))
   expect_false(.vld_canopy_maps(transform(good, classified_area_m2 = 50)))
   expect_false(.vld_canopy_maps(transform(good, canopy_area_m2 = -1)))
   expect_false(.vld_canopy_maps(transform(good, site = NA)))
@@ -236,15 +276,24 @@ test_that(".vld_log_axis needs positive values on each log axis", {
 test_that(".vld_occupied_survey needs a survey with plants unless prior_only", {
   data <- data.frame(biomass_kg_m2 = c(0, 2))
   expect_true(.vld_occupied_survey(data, prior_only = FALSE))
-  expect_false(.vld_occupied_survey(data[1, , drop = FALSE], prior_only = FALSE))
+  expect_false(.vld_occupied_survey(
+    data[1, , drop = FALSE],
+    prior_only = FALSE
+  ))
   expect_true(.vld_occupied_survey(data[1, , drop = FALSE], prior_only = TRUE))
   expect_true(.vld_occupied_survey(data[0, , drop = FALSE], prior_only = FALSE))
 })
 
 test_that(".vld_fit_rows needs rows unless prior_only", {
   expect_true(.vld_fit_rows(data.frame(x = 1), prior_only = FALSE))
-  expect_true(.vld_fit_rows(data.frame(x = 1)[0, , drop = FALSE], prior_only = TRUE))
-  expect_false(.vld_fit_rows(data.frame(x = 1)[0, , drop = FALSE], prior_only = FALSE))
+  expect_true(.vld_fit_rows(
+    data.frame(x = 1)[0, , drop = FALSE],
+    prior_only = TRUE
+  ))
+  expect_false(.vld_fit_rows(
+    data.frame(x = 1)[0, , drop = FALSE],
+    prior_only = FALSE
+  ))
 })
 
 test_that(".vld_finite rejects infinite values but not NA", {
@@ -266,21 +315,33 @@ test_that(".vld_new_data_groups rejects NA in any site or year column", {
 
 test_that("the survey validators recognise valid survey and census tables", {
   s <- data.frame(
-    survey_id = c("s1", "s2"), site = "a", year = "2021",
-    plot_area_m2 = c(200, NA), canopy_area_m2 = c(50, NA), canopy_tide_height_m = c(0.5, NA)
+    survey_id = c("s1", "s2"),
+    site = "a",
+    year = "2021",
+    plot_area_m2 = c(200, NA),
+    canopy_area_m2 = c(50, NA),
+    canopy_tide_height_m = c(0.5, NA)
   )
   expect_true(.vld_unique_surveys(s))
   expect_false(.vld_unique_surveys(transform(s, survey_id = "s1")))
   expect_true(.vld_plot_cover_columns(s))
   expect_true(.vld_plot_cover_columns(s["site"]))
-  expect_false(.vld_plot_cover_columns(transform(s, canopy_tide_height_m = NA)[-6]))
-  expect_false(.vld_plot_cover_columns(transform(s, canopy_area_m2 = c(300, NA))))
+  expect_false(.vld_plot_cover_columns(transform(s, canopy_tide_height_m = NA)[
+    -6
+  ]))
+  expect_false(.vld_plot_cover_columns(transform(
+    s,
+    canopy_area_m2 = c(300, NA)
+  )))
   expect_true(.vld_partial(c(TRUE, FALSE)))
   expect_false(.vld_partial(c(TRUE, NA)))
   p <- data.frame(survey_id = "s1")
   expect_true(.vld_census_join(p, s))
   expect_false(.vld_census_join(transform(p, survey_id = "s9"), s))
-  expect_true(.vld_census_join(data.frame(survey_id = 1), data.frame(survey_id = "1")))
+  expect_true(.vld_census_join(
+    data.frame(survey_id = 1),
+    data.frame(survey_id = "1")
+  ))
 })
 
 test_that(".vld_id_column allows numeric year and survey_id only", {

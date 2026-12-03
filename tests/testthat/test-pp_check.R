@@ -46,7 +46,10 @@ test_that("pp_check is reproducible under a seed", {
 test_that("pp_check validates its arguments", {
   expect_snapshot(pp_check(weight_nereo_fit, ndraws = 2.5), error = TRUE)
   expect_snapshot(
-    pp_check(weight_nereo_fit, ndraws = posterior::ndraws(weight_nereo_fit$draws) + 1),
+    pp_check(
+      weight_nereo_fit,
+      ndraws = posterior::ndraws(weight_nereo_fit$draws) + 1
+    ),
     error = TRUE
   )
   expect_snapshot(pp_check(weight_nereo_fit, "bars"), error = TRUE)

@@ -47,7 +47,15 @@ resolve_re1 <- function(param, idx, new_levels, sd_rvar, rep_idx = NULL) {
 # `borrow` gives, per row, the site indices whose cells in that row's year an
 # unknown row takes the per-draw mean of (the representative sites observed in
 # that year); a row with none follows new_levels.
-resolve_re2 <- function(param, i, j, observed, new_levels, sd_rvar, borrow = NULL) {
+resolve_re2 <- function(
+  param,
+  i,
+  j,
+  observed,
+  new_levels,
+  sd_rvar,
+  borrow = NULL
+) {
   known <- !is.na(i) & !is.na(j) & observed
   borrowed <- !known & lengths(borrow %||% vector("list", length(i))) > 0L
   ndraws <- posterior::ndraws(param)
@@ -58,7 +66,10 @@ resolve_re2 <- function(param, i, j, observed, new_levels, sd_rvar, borrow = NUL
     cells <- matrix(param_draws, nrow = ndraws)
     out[, known] <- cells[, i[known] + (j[known] - 1L) * n_site]
     for (r in which(borrowed)) {
-      out[, r] <- rowMeans(cells[, borrow[[r]] + (j[r] - 1L) * n_site, drop = FALSE])
+      out[, r] <- rowMeans(cells[,
+        borrow[[r]] + (j[r] - 1L) * n_site,
+        drop = FALSE
+      ])
     }
   }
   fresh <- !known & !borrowed

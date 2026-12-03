@@ -4,7 +4,14 @@
 
 devtools::load_all(quiet = TRUE)
 
-models <- c("weight", "size", "wetdry", "carbon", "nitrogen", "cover_calibration")
+models <- c(
+  "weight",
+  "size",
+  "wetdry",
+  "carbon",
+  "nitrogen",
+  "cover_calibration"
+)
 selected <- commandArgs(trailingOnly = TRUE)
 if (!length(selected)) {
   selected <- models
@@ -81,7 +88,6 @@ if ("size" %in% selected) {
   )
   saveRDS(size_nereo_fit, "tests/testthat/fixtures/size_nereo_fit.rds")
   message("Wrote tests/testthat/fixtures/size_nereo_fit.rds")
-
 }
 
 if ("wetdry" %in% selected) {
@@ -189,7 +195,10 @@ if ("cover_calibration" %in% selected) {
     seed = 42L,
     control = list(adapt_delta = 0.99)
   )
-  saveRDS(cover_calibration_nereo_fit, "tests/testthat/fixtures/cover_calibration_nereo_fit.rds")
+  saveRDS(
+    cover_calibration_nereo_fit,
+    "tests/testthat/fixtures/cover_calibration_nereo_fit.rds"
+  )
   message("Wrote tests/testthat/fixtures/cover_calibration_nereo_fit.rds")
 
   set.seed(42)
@@ -214,6 +223,9 @@ if ("cover_calibration" %in% selected) {
     seed = 42L,
     control = list(adapt_delta = 0.99)
   )
-  saveRDS(cover_calibration_macro_fit, "tests/testthat/fixtures/cover_calibration_macro_fit.rds")
+  saveRDS(
+    cover_calibration_macro_fit,
+    "tests/testthat/fixtures/cover_calibration_macro_fit.rds"
+  )
   message("Wrote tests/testthat/fixtures/cover_calibration_macro_fit.rds")
 }

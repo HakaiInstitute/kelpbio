@@ -38,7 +38,10 @@ test_that("kb_fit_weight_macro returns a correctly-structured object", {
 
 test_that("prior_only switches the likelihood off in the Stan data", {
   expect_identical(capture_stan_data(weight_macro_fit)$stan_data$prior_only, 0L)
-  expect_identical(capture_stan_data(weight_macro_fit, prior_only = TRUE)$stan_data$prior_only, 1L)
+  expect_identical(
+    capture_stan_data(weight_macro_fit, prior_only = TRUE)$stan_data$prior_only,
+    1L
+  )
 })
 
 test_that("zero-row data is accepted under prior_only", {
@@ -59,7 +62,10 @@ test_that("zero-row data is accepted under prior_only", {
 test_that("data and prior errors name kb_fit_weight_macro()", {
   local_fit_stan_stub(weight_macro_fit)
   err <- expect_error(
-    kb_fit_weight_macro(data.frame(site = "a", year = "2020"), progress = "none"),
+    kb_fit_weight_macro(
+      data.frame(site = "a", year = "2020"),
+      progress = "none"
+    ),
     "weight_kg"
   )
   expect_identical(err$call[[1]], quote(kb_fit_weight_macro))

@@ -11,7 +11,12 @@ test_that("kb_converged fails a fit whose divergence rate exceeds the threshold"
   expect_false(kb_converged(fit, rhat = Inf, ess = 0))
   expect_true(kb_converged(fit, rhat = Inf, ess = 0, max_perc_divergent = 1))
   expect_true(kb_converged(fit, rhat = Inf, ess = 0, max_perc_divergent = 0.5))
-  expect_false(kb_converged(fit, rhat = Inf, ess = 0, max_perc_divergent = 0.49))
+  expect_false(kb_converged(
+    fit,
+    rhat = Inf,
+    ess = 0,
+    max_perc_divergent = 0.49
+  ))
 })
 
 test_that("max_perc_divergent = 0 requires no divergent transitions", {

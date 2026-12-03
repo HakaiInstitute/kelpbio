@@ -116,7 +116,13 @@
 .group_effects <- function(fit, grid, new_levels, representative_site) {
   draws <- fit$draws
   ix <- .grid_indices(fit, grid, representative_site)
-  re_site <- resolve_re1(draws$site_effect, ix$site, new_levels, draws$sd_site, ix$rep)
+  re_site <- resolve_re1(
+    draws$site_effect,
+    ix$site,
+    new_levels,
+    draws$sd_site,
+    ix$rep
+  )
   re_year <- resolve_re1(draws$year_effect, ix$year, new_levels, draws$sd_year)
   re_sy <- if (.site_year_on(fit)) {
     observed <- site_year_key(re_labels(ix$site), re_labels(ix$year)) %in%

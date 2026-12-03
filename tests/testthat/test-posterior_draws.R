@@ -1,5 +1,8 @@
 test_that("as_draws returns the same draws as kb_samples", {
-  expect_identical(posterior::as_draws(size_nereo_fit), kb_samples(size_nereo_fit))
+  expect_identical(
+    posterior::as_draws(size_nereo_fit),
+    kb_samples(size_nereo_fit)
+  )
   expect_s3_class(posterior::as_draws(size_nereo_fit), "draws_rvars")
 })
 

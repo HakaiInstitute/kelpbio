@@ -40,8 +40,15 @@ test_that("every model's replicates fall within its response's support", {
     non_negative = function(y) y >= 0
   )
   support <- c(
-    "positive", "positive", "positive", "proportion", "proportion",
-    "proportion", "proportion", "non_negative", "non_negative"
+    "positive",
+    "positive",
+    "positive",
+    "proportion",
+    "proportion",
+    "proportion",
+    "proportion",
+    "non_negative",
+    "non_negative"
   )
   withr::local_seed(1)
   for (i in seq_along(fits)) {
@@ -69,9 +76,17 @@ test_that("cover replicates take each survey's plant-weight CV, or none", {
   fit <- cover_calibration_nereo_fit
   cv <- survey_weight_cv(fit$data)
   occupied <- fit$data$biomass_kg_m2 > 0
-  expect_equal(cv[occupied], (fit$data$biomass_sd_kg_m2 / fit$data$biomass_kg_m2)[occupied])
+  expect_equal(
+    cv[occupied],
+    (fit$data$biomass_sd_kg_m2 / fit$data$biomass_kg_m2)[occupied]
+  )
   expect_true(all(cv[!occupied] == 0))
-  draws <- survey_biomass(mean = c(2, 1), sd = c(0.4, 0.1), site = "a", year = "2020")
+  draws <- survey_biomass(
+    mean = c(2, 1),
+    sd = c(0.4, 0.1),
+    site = "a",
+    year = "2020"
+  )
   expect_equal(survey_weight_cv(draws), c(0.2, 0.1), tolerance = 1e-6)
   expect_equal(survey_weight_cv(data.frame(canopy_area_m2 = 1:2)), c(0, 0))
 })
