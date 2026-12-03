@@ -23,7 +23,10 @@ test_that("glance returns a one-row summary with the reportable core columns", {
 
 test_that("glance's converged column agrees with kb_converged()", {
   # Guard against tibble() data-masking the rhat/ess thresholds to the columns.
-  expect_equal(glance(weight_nereo_fit)$converged, kb_converged(weight_nereo_fit))
+  expect_equal(
+    glance(weight_nereo_fit)$converged,
+    kb_converged(weight_nereo_fit)
+  )
   expect_equal(
     glance(weight_nereo_fit, rhat = 1.001, ess = 1e6)$converged,
     kb_converged(weight_nereo_fit, rhat = 1.001, ess = 1e6)

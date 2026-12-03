@@ -32,17 +32,33 @@ test_that("shared arguments have the same default in every function", {
     defaults <- defaults_of(fns, arg)
     expect_gt(length(defaults), 0L)
     for (fn in names(defaults)) {
-      expect_identical(defaults[[fn]], shared[[arg]], label = paste0(fn, "(", arg, ")"))
+      expect_identical(
+        defaults[[fn]],
+        shared[[arg]],
+        label = paste0(fn, "(", arg, ")")
+      )
     }
   }
 })
 
 test_that("new_levels defaults to sample for the derived verbs and average otherwise", {
   defaults <- defaults_of(user_facing_functions(), "new_levels")
-  derived <- c("kb_predict_mean_weight", "kb_predict_biomass_in_situ", "kb_predict_biomass_canopy")
+  derived <- c(
+    "kb_predict_mean_weight",
+    "kb_predict_biomass_in_situ",
+    "kb_predict_biomass_canopy"
+  )
   expect_true(all(derived %in% names(defaults)))
   for (fn in names(defaults)) {
-    expected <- if (fn %in% derived) quote(c("sample", "average")) else quote(c("average", "sample"))
-    expect_identical(defaults[[fn]], expected, label = paste0(fn, "(new_levels)"))
+    expected <- if (fn %in% derived) {
+      quote(c("sample", "average"))
+    } else {
+      quote(c("average", "sample"))
+    }
+    expect_identical(
+      defaults[[fn]],
+      expected,
+      label = paste0(fn, "(new_levels)")
+    )
   }
 })

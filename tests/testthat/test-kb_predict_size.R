@@ -26,7 +26,10 @@ test_that("new_data needs no columns", {
 })
 
 test_that("a kb_new_data() grid gives one row per group", {
-  site <- kb_predict_size(size_nereo_fit, kb_new_data(size_nereo_fit, by = "site"))
+  site <- kb_predict_size(
+    size_nereo_fit,
+    kb_new_data(size_nereo_fit, by = "site")
+  )
   expect_equal(nrow(site), length(size_nereo_fit$meta$site_levels))
   expect_named(site, c("site", "estimate", "lower", "upper"))
   expect_equal(attr(site, "kb_group_vars"), "site")
@@ -59,13 +62,19 @@ test_that("a new site is sampled or averaged, and a representative site stands i
 })
 
 test_that("kb_predict_size errors on another model's fit and non-data-frame new_data", {
-  expect_error(kb_predict_size(weight_nereo_fit), "must be a <kb_fit_size> object")
+  expect_error(
+    kb_predict_size(weight_nereo_fit),
+    "must be a <kb_fit_size> object"
+  )
   expect_error(kb_predict_size(size_nereo_fit, 1), "must be a data.frame")
 })
 
 test_that("size predictions match their snapshot", {
   expect_snapshot_data(
-    kb_predict_size(size_nereo_fit, kb_new_data(size_nereo_fit, by = c("site", "year"))),
+    kb_predict_size(
+      size_nereo_fit,
+      kb_new_data(size_nereo_fit, by = c("site", "year"))
+    ),
     "nereo-site-year"
   )
 })

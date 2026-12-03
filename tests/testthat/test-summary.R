@@ -4,7 +4,16 @@ test_that("summary returns a classed object with a coefficient table", {
   expect_s3_class(s$coefficients, "tbl_df")
   expect_named(
     s$coefficients,
-    c("term", "estimate", "lower", "upper", "rhat", "ess_bulk", "ess_tail", "converged")
+    c(
+      "term",
+      "estimate",
+      "lower",
+      "upper",
+      "rhat",
+      "ess_bulk",
+      "ess_tail",
+      "converged"
+    )
   )
 })
 
@@ -77,7 +86,10 @@ test_that("summary carries the slim fit metadata (no structure lines)", {
 })
 
 test_that("print.summary_kb_fit shows the slim header, table, and footer", {
-  expect_snapshot(print(summary(weight_nereo_fit)), transform = redact_fit_print)
+  expect_snapshot(
+    print(summary(weight_nereo_fit)),
+    transform = redact_fit_print
+  )
 })
 
 test_that("summary carries the run-level diagnostics, not the raw count", {
@@ -90,7 +102,10 @@ test_that("summary carries the run-level diagnostics, not the raw count", {
 
 test_that("fit_groups describes the data, not the fitted effects", {
   # Cover calibration fits no site:year effect, but its data have site-years.
-  expect_named(fit_groups(cover_calibration_macro_fit), c("site", "year", "site:year"))
+  expect_named(
+    fit_groups(cover_calibration_macro_fit),
+    c("site", "year", "site:year")
+  )
 })
 
 test_that("fit_groups is empty for data with no grouping", {

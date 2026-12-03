@@ -52,7 +52,13 @@ posterior_predict.kb_fit <- function(
     },
     call
   )
-  res <- data_linpred(object, new_data, new_levels, representative_site, call = call)
+  res <- data_linpred(
+    object,
+    new_data,
+    new_levels,
+    representative_site,
+    call = call
+  )
   lp <- posterior::draws_of(res$linpred) # D x N, link scale
   .with_call(.eval_family(object, lp, res$grid, "ran"), call)
 }

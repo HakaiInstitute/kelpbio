@@ -38,7 +38,13 @@ posterior_linpred.kb_fit <- function(
     },
     call
   )
-  res <- data_linpred(object, new_data, new_levels, representative_site, call = call)
+  res <- data_linpred(
+    object,
+    new_data,
+    new_levels,
+    representative_site,
+    call = call
+  )
   lp <- res$linpred
   # The inverse link, not the response mean.
   if (transform) {

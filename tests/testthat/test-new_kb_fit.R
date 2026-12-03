@@ -88,9 +88,14 @@ test_that("label_levels names site, year, and site:year effects by level", {
   expect_identical(
     flat_variables(draws),
     c(
-      "site_effect[a]", "site_effect[b]", "year_effect[2020]", "year_effect[2021]",
-      "site_year_effect[a,2020]", "site_year_effect[b,2020]",
-      "site_year_effect[a,2021]", "site_year_effect[b,2021]"
+      "site_effect[a]",
+      "site_effect[b]",
+      "year_effect[2020]",
+      "year_effect[2021]",
+      "site_year_effect[a,2020]",
+      "site_year_effect[b,2020]",
+      "site_year_effect[a,2021]",
+      "site_year_effect[b,2021]"
     )
   )
   expect_identical(

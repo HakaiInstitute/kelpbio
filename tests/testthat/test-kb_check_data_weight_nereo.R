@@ -60,7 +60,10 @@ test_that("missing, mistyped, and impossible values error", {
   zero_weight <- good
   zero_weight$weight_kg <- 0 # boundary: weight must be > 0
   expect_error(kb_check_data_weight_nereo(zero_weight))
-  expect_error(kb_check_data_weight_nereo(transform(good, year = 2020.5)), "year")
+  expect_error(
+    kb_check_data_weight_nereo(transform(good, year = 2020.5)),
+    "year"
+  )
 })
 
 test_that("data in the wrong unit warn but still pass", {

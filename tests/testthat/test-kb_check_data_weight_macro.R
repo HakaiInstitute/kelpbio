@@ -54,7 +54,10 @@ test_that("missing, mistyped, and impossible values error", {
   zero_fronds <- good
   zero_fronds$fronds <- 0 # boundary: fronds must be > 0
   expect_error(kb_check_data_weight_macro(zero_fronds))
-  expect_error(kb_check_data_weight_macro(transform(good, year = 2020.5)), "year")
+  expect_error(
+    kb_check_data_weight_macro(transform(good, year = 2020.5)),
+    "year"
+  )
 })
 
 test_that("weight in grams warns but still passes", {

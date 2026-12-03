@@ -4,9 +4,14 @@ test_that("mean_weight_draws gives one column of draws per site-year", {
     year = size_nereo_fit$meta$year_levels[1]
   )
   draws <- mean_weight_draws(
-    weight_nereo_fit, size_nereo_fit, groups,
-    new_levels = "average", representative_site = NULL,
-    n_plants = 20L, progress = "none", progress_dir = NULL
+    weight_nereo_fit,
+    size_nereo_fit,
+    groups,
+    new_levels = "average",
+    representative_site = NULL,
+    n_plants = 20L,
+    progress = "none",
+    progress_dir = NULL
   )
   expect_equal(dim(draws), c(posterior::ndraws(size_nereo_fit$draws), 2L))
   expect_true(all(draws > 0))
@@ -14,11 +19,19 @@ test_that("mean_weight_draws gives one column of draws per site-year", {
 
 test_that("mean_weight_draws shares a sampled new site across rows", {
   withr::local_seed(1)
-  groups <- tibble::tibble(site = c("new", "new"), year = size_nereo_fit$meta$year_levels[1])
+  groups <- tibble::tibble(
+    site = c("new", "new"),
+    year = size_nereo_fit$meta$year_levels[1]
+  )
   draws <- mean_weight_draws(
-    weight_nereo_fit, size_nereo_fit, groups,
-    new_levels = "sample", representative_site = NULL,
-    n_plants = 20L, progress = "none", progress_dir = NULL
+    weight_nereo_fit,
+    size_nereo_fit,
+    groups,
+    new_levels = "sample",
+    representative_site = NULL,
+    n_plants = 20L,
+    progress = "none",
+    progress_dir = NULL
   )
   expect_identical(draws[, 1], draws[, 2])
 })
@@ -37,7 +50,10 @@ test_that("representative_sites gives each fit its own list element", {
     representative_sites(list(size = "b", weight = "a")),
     list(weight = "a", size = "b")
   )
-  expect_identical(representative_sites(list(weight = "a"), "weight"), list(weight = "a"))
+  expect_identical(
+    representative_sites(list(weight = "a"), "weight"),
+    list(weight = "a")
+  )
 })
 
 test_that("plant_sizes gives quantiles of each draw's truncated Weibull", {
@@ -72,7 +88,10 @@ test_that("mean plant weight averages the weight model's expected weight", {
 })
 
 test_that("the supplied effects are every plant's group effects", {
-  row <- tibble::tibble(site = "new", year = weight_macro_fit$meta$year_levels[1])
+  row <- tibble::tibble(
+    site = "new",
+    year = weight_macro_fit$meta$year_levels[1]
+  )
   nd <- posterior::ndraws(weight_macro_fit$draws)
   sizes <- matrix(rep(c(3, 8), each = nd), nrow = nd)
   base <- mean_plant_weight(weight_macro_fit, sizes, rep(0, nd))

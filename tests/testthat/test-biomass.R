@@ -3,11 +3,23 @@ test_that("measure_factor converts wet to dry, carbon, and nitrogen per draw", {
   expect_identical(measure_factor("wet", NULL, NULL, NULL), 1)
   expect_equal(measure_factor("dry", wetdry_nereo_fit, NULL, NULL), ratio)
   expect_equal(
-    measure_factor("carbon", wetdry_nereo_fit, carbon_nereo_fit, NULL, element_scale = 1000),
+    measure_factor(
+      "carbon",
+      wetdry_nereo_fit,
+      carbon_nereo_fit,
+      NULL,
+      element_scale = 1000
+    ),
     ratio * population_draws(carbon_nereo_fit) * 1000
   )
   expect_equal(
-    measure_factor("nitrogen", wetdry_nereo_fit, NULL, nitrogen_nereo_fit, element_scale = 1000),
+    measure_factor(
+      "nitrogen",
+      wetdry_nereo_fit,
+      NULL,
+      nitrogen_nereo_fit,
+      element_scale = 1000
+    ),
     ratio * population_draws(nitrogen_nereo_fit) * 1000
   )
 })
@@ -15,9 +27,14 @@ test_that("measure_factor converts wet to dry, carbon, and nitrogen per draw", {
 test_that("population draws are the expected ratio per draw", {
   expect_equal(
     population_draws(carbon_nereo_fit),
-    stats::plogis(as.vector(posterior::draws_of(carbon_nereo_fit$draws$intercept)))
+    stats::plogis(as.vector(posterior::draws_of(
+      carbon_nereo_fit$draws$intercept
+    )))
   )
-  expect_length(population_draws(wetdry_macro_fit), posterior::ndraws(wetdry_macro_fit$draws))
+  expect_length(
+    population_draws(wetdry_macro_fit),
+    posterior::ndraws(wetdry_macro_fit$draws)
+  )
 })
 
 test_that("derived_response names the measure and the scale", {
@@ -64,18 +81,36 @@ test_that("average_by averages the rows of a cell before summing", {
     region = "south",
     flight = c("1", "2", "1")
   )
-  res <- pool_draws_by(maps, draws, c("site", "year"), average_by = c("site", "year"))
-  expect_equal(res$draws, cbind((c(1, 2) + c(3, 4)) / 2, c(5, 6)), ignore_attr = TRUE)
+  res <- pool_draws_by(
+    maps,
+    draws,
+    c("site", "year"),
+    average_by = c("site", "year")
+  )
+  expect_equal(
+    res$draws,
+    cbind((c(1, 2) + c(3, 4)) / 2, c(5, 6)),
+    ignore_attr = TRUE
+  )
   res <- pool_draws_by(maps, draws, "region", average_by = c("site", "year"))
   expect_equal(res$draws[, 1], (c(1, 2) + c(3, 4)) / 2 + c(5, 6))
-  res <- pool_draws_by(maps, draws, c("site", "flight"), average_by = c("site", "year"))
+  res <- pool_draws_by(
+    maps,
+    draws,
+    c("site", "flight"),
+    average_by = c("site", "year")
+  )
   expect_equal(res$draws, draws, ignore_attr = TRUE)
   res <- pool_draws_by(grid, draws, "region", average_by = c("site", "year"))
   expect_equal(res, pool_draws_by(grid, draws, "region"))
 })
 
 test_that("character groups are ordered alphabetically", {
-  res <- pool_draws_by(transform(grid, region = as.character(region)), draws, "region")
+  res <- pool_draws_by(
+    transform(grid, region = as.character(region)),
+    draws,
+    "region"
+  )
   expect_identical(res$groups$region, c("north", "south"))
 })
 
@@ -100,7 +135,8 @@ test_that("a survey's total is the bed biomass per m2 times its canopy area", {
   )
   totals <- canopy_biomass_draws(fit, grid, "average", NULL)
   d <- fit$draws
-  bed <- d$biomass_floor + d$cover_slope * exp(d$site_effect[1] + d$year_effect[1])
+  bed <- d$biomass_floor +
+    d$cover_slope * exp(d$site_effect[1] + d$year_effect[1])
   expect_equal(
     totals[, 1],
     as.vector(posterior::draws_of(bed)) * 250,

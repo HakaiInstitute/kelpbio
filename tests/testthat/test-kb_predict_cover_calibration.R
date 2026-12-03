@@ -1,5 +1,10 @@
 cover_rows <- function(...) {
-  data.frame(canopy_area_m2 = 80, plot_area_m2 = 200, canopy_tide_height_m = 0.5, ...)
+  data.frame(
+    canopy_area_m2 = 80,
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 0.5,
+    ...
+  )
 }
 
 test_that("kb_predict_cover_calibration at the observed data matches augment", {
@@ -15,7 +20,10 @@ test_that("kb_predict_cover_calibration at the observed data matches augment", {
 test_that("predictions are returned at the supplied rows", {
   p <- kb_predict_cover_calibration(
     cover_calibration_nereo_fit,
-    cover_rows(site = fitted_sites(cover_calibration_nereo_fit, 2), year = "2025"),
+    cover_rows(
+      site = fitted_sites(cover_calibration_nereo_fit, 2),
+      year = "2025"
+    ),
     new_levels = "average"
   )
   expect_named(
@@ -48,7 +56,9 @@ test_that("zero canopy predicts the floor for every site and year", {
     sig_fig = 8
   )
   expect_equal(p$estimate, rep(p$estimate[1], 3))
-  floor <- stats::median(posterior::draws_of(cover_calibration_macro_fit$draws$biomass_floor))
+  floor <- stats::median(posterior::draws_of(
+    cover_calibration_macro_fit$draws$biomass_floor
+  ))
   expect_equal(p$estimate[1], floor, tolerance = 1e-6)
 })
 
@@ -70,7 +80,10 @@ test_that("biomass increases with canopy and with tide height", {
 
 test_that("new_data must carry valid survey columns", {
   expect_snapshot(
-    kb_predict_cover_calibration(cover_calibration_nereo_fit, data.frame(canopy_area_m2 = 1, plot_area_m2 = 2)),
+    kb_predict_cover_calibration(
+      cover_calibration_nereo_fit,
+      data.frame(canopy_area_m2 = 1, plot_area_m2 = 2)
+    ),
     error = TRUE
   )
   expect_error(
@@ -80,14 +93,25 @@ test_that("new_data must carry valid survey columns", {
     ),
     "canopy_area_m2"
   )
-  expect_error(kb_predict_cover_calibration(cover_calibration_nereo_fit, 1), "must be a data.frame")
+  expect_error(
+    kb_predict_cover_calibration(cover_calibration_nereo_fit, 1),
+    "must be a data.frame"
+  )
 })
 
 test_that("a new site is sampled or averaged, and a representative site stands in", {
   withr::local_seed(1)
   nd <- cover_rows(site = "new_site")
-  sampled <- kb_predict_cover_calibration(cover_calibration_nereo_fit, nd, new_levels = "sample")
-  averaged <- kb_predict_cover_calibration(cover_calibration_nereo_fit, nd, new_levels = "average")
+  sampled <- kb_predict_cover_calibration(
+    cover_calibration_nereo_fit,
+    nd,
+    new_levels = "sample"
+  )
+  averaged <- kb_predict_cover_calibration(
+    cover_calibration_nereo_fit,
+    nd,
+    new_levels = "average"
+  )
   expect_gt(sampled$upper - sampled$lower, averaged$upper - averaged$lower)
 
   rep <- kb_predict_cover_calibration(
@@ -144,12 +168,19 @@ test_that("the default is the typical site", {
   nd <- cover_rows(site = "new_site")
   expect_identical(
     kb_predict_cover_calibration(cover_calibration_nereo_fit, nd),
-    kb_predict_cover_calibration(cover_calibration_nereo_fit, nd, new_levels = "average")
+    kb_predict_cover_calibration(
+      cover_calibration_nereo_fit,
+      nd,
+      new_levels = "average"
+    )
   )
 })
 
 test_that("kb_predict_cover_calibration errors on other models and a non-fit", {
-  expect_error(kb_predict_cover_calibration(weight_nereo_fit), "must be a <kb_fit_cover_calibration> object")
+  expect_error(
+    kb_predict_cover_calibration(weight_nereo_fit),
+    "must be a <kb_fit_cover_calibration> object"
+  )
   expect_snapshot(kb_predict_cover_calibration(1), error = TRUE)
 })
 
@@ -157,18 +188,33 @@ test_that("high tides give finite predictions and warn above 2 m", {
   fit <- cover_calibration_nereo_fit
   rows <- function(canopy_area_m2, canopy_tide_height_m) {
     data.frame(
-      site = fitted_sites(fit), year = "2025", canopy_area_m2 = canopy_area_m2,
-      plot_area_m2 = 200, canopy_tide_height_m = canopy_tide_height_m
+      site = fitted_sites(fit),
+      year = "2025",
+      canopy_area_m2 = canopy_area_m2,
+      plot_area_m2 = 200,
+      canopy_tide_height_m = canopy_tide_height_m
     )
   }
   # this fit's slope draws run from 0.17 to 0.40, so the correction reaches its
   # cap at 3.5 m on some draws and at 5 m on all of them
   expect_warning(
-    p <- kb_predict_cover_calibration(fit, rows(80, c(0, 2, 3.5, 5)), new_levels = "average"),
+    p <- kb_predict_cover_calibration(
+      fit,
+      rows(80, c(0, 2, 3.5, 5)),
+      new_levels = "average"
+    ),
     "2 rows"
   )
-  expect_no_warning(kb_predict_cover_calibration(fit, rows(80, c(0, 1.5, 2)), new_levels = "average"))
-  expect_no_warning(kb_predict_cover_calibration(fit, rows(0, 5), new_levels = "average"))
+  expect_no_warning(kb_predict_cover_calibration(
+    fit,
+    rows(80, c(0, 1.5, 2)),
+    new_levels = "average"
+  ))
+  expect_no_warning(kb_predict_cover_calibration(
+    fit,
+    rows(0, 5),
+    new_levels = "average"
+  ))
   expect_true(all(is.finite(c(p$estimate, p$lower, p$upper))))
   expect_no_warning(kb_predict_cover_calibration(fit, rows(80, -0.3)))
 })

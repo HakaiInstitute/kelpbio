@@ -6,7 +6,10 @@ test_that("valid macro nitrogen data passes invisibly", {
 
 test_that("errors name kb_check_data_nitrogen_macro()", {
   good <- data.frame(sample_mass_mg = 2.5, nitrogen_mass_ug = 48)
-  expect_snapshot(kb_check_data_nitrogen_macro(good["sample_mass_mg"]), error = TRUE)
+  expect_snapshot(
+    kb_check_data_nitrogen_macro(good["sample_mass_mg"]),
+    error = TRUE
+  )
 })
 
 test_that("x_name must be a string", {

@@ -24,7 +24,11 @@ test_that("include_random_effects = TRUE adds the group-level deviations", {
 
 test_that("group-level terms are named by their levels", {
   fit <- weight_nereo_fit
-  fit$draws <- label_levels(fit$draws, fit$meta$site_levels, fit$meta$year_levels)
+  fit$draws <- label_levels(
+    fit$draws,
+    fit$meta$site_levels,
+    fit$meta$year_levels
+  )
   t <- tidy(fit, include_random_effects = TRUE)
   expect_identical(
     t$term[startsWith(t$term, "site_effect[")],
@@ -37,7 +41,14 @@ test_that("tidy uses the macro term list for a macro fit", {
   expect_named(t, c("term", "estimate", "lower", "upper"))
   expect_setequal(
     t$term,
-    c("intercept", "fronds_slope", "shape", "sd_site", "sd_year", "sd_site_year")
+    c(
+      "intercept",
+      "fronds_slope",
+      "shape",
+      "sd_site",
+      "sd_year",
+      "sd_site_year"
+    )
   )
   tr <- tidy(weight_macro_fit, include_random_effects = TRUE)
   expect_true(any(grepl("^year_effect\\[", tr$term)))

@@ -194,4 +194,3 @@ fit_groups <- function(fit) {
   out <- counts[counts > 0L]
   if (!length(out)) integer(0) else out
 }
-

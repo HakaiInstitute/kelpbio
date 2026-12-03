@@ -19,20 +19,34 @@ test_that("predicts at supplied rows", {
 test_that("a new site is averaged by default; sample gives a wider interval", {
   new_site <- data.frame(diameter_mm = 40, site = "brand_new_site")
   default <- kb_predict_weight(weight_nereo_fit, new_site)
-  averaged <- kb_predict_weight(weight_nereo_fit, new_site, new_levels = "average")
+  averaged <- kb_predict_weight(
+    weight_nereo_fit,
+    new_site,
+    new_levels = "average"
+  )
   expect_identical(default, averaged)
   set.seed(1)
-  sampled <- kb_predict_weight(weight_nereo_fit, new_site, new_levels = "sample")
+  sampled <- kb_predict_weight(
+    weight_nereo_fit,
+    new_site,
+    new_levels = "sample"
+  )
   expect_gt(sampled$upper - sampled$lower, averaged$upper - averaged$lower)
 })
 
 test_that("predictions at a kb_new_data() grid are marked as curves", {
-  expect_true(attr(kb_predict_weight(weight_nereo_fit, kb_new_data(weight_nereo_fit)), "kb_curve"))
+  expect_true(attr(
+    kb_predict_weight(weight_nereo_fit, kb_new_data(weight_nereo_fit)),
+    "kb_curve"
+  ))
   expect_false(attr(kb_predict_weight(weight_nereo_fit), "kb_curve"))
 })
 
 test_that("estimate reduces each row's draws (custom function, matches posterior_epred)", {
-  nd <- data.frame(diameter_mm = c(20, 40), site = weight_nereo_fit$meta$site_levels[1])
+  nd <- data.frame(
+    diameter_mm = c(20, 40),
+    site = weight_nereo_fit$meta$site_levels[1]
+  )
   # A trimmed mean has no rvar method.
   trimmed <- function(x) mean(x, trim = 0.1)
   p <- kb_predict_weight(
@@ -53,7 +67,10 @@ test_that("macro predicts on the fronds predictor and rejects a diameter column"
   expect_equal(attr(p, "kb_predictor"), "fronds")
   expect_true(all(p$estimate > 0))
   expect_error(
-    kb_predict_weight(weight_macro_fit, new_data = data.frame(diameter_mm = 30)),
+    kb_predict_weight(
+      weight_macro_fit,
+      new_data = data.frame(diameter_mm = 30)
+    ),
     "fronds"
   )
 })
@@ -81,7 +98,11 @@ test_that("representative_site borrows the site:year effect where the site was o
   site <- sub(":.*", "", site_year)
   year <- sub(".*:", "", site_year)
   new_row <- data.frame(site = "brand_new_site", year = year, diameter_mm = 40)
-  averaged <- kb_predict_weight(weight_nereo_fit, new_row, representative_site = site)
+  averaged <- kb_predict_weight(
+    weight_nereo_fit,
+    new_row,
+    representative_site = site
+  )
   sampled <- kb_predict_weight(
     weight_nereo_fit,
     new_row,
@@ -93,14 +114,25 @@ test_that("representative_site borrows the site:year effect where the site was o
     data.frame(site = site, year = year, diameter_mm = 40)
   )
   expect_equal(averaged$estimate, known$estimate)
-  expect_equal(sampled[c("estimate", "lower", "upper")], averaged[c("estimate", "lower", "upper")])
+  expect_equal(
+    sampled[c("estimate", "lower", "upper")],
+    averaged[c("estimate", "lower", "upper")]
+  )
 })
 
 test_that("in a year the representative site lacks, site:year follows new_levels", {
   withr::local_seed(1)
   site <- weight_nereo_fit$meta$site_levels[1]
-  new_row <- data.frame(site = "brand_new_site", year = "2099", diameter_mm = 40)
-  averaged <- kb_predict_weight(weight_nereo_fit, new_row, representative_site = site)
+  new_row <- data.frame(
+    site = "brand_new_site",
+    year = "2099",
+    diameter_mm = 40
+  )
+  averaged <- kb_predict_weight(
+    weight_nereo_fit,
+    new_row,
+    representative_site = site
+  )
   sampled <- kb_predict_weight(
     weight_nereo_fit,
     new_row,
@@ -141,14 +173,24 @@ test_that("new_data far outside the fitted range warns but still predicts", {
 test_that("a numeric year in new_data matches the fitted year", {
   year <- levels(factor(weight_nereo_fit$data$year))[1]
   rows <- data.frame(site = weight_nereo_fit$data$site[1], diameter_mm = 40)
-  numeric_year <- kb_predict_weight(weight_nereo_fit, transform(rows, year = as.numeric(year)))
-  character_year <- kb_predict_weight(weight_nereo_fit, transform(rows, year = year))
+  numeric_year <- kb_predict_weight(
+    weight_nereo_fit,
+    transform(rows, year = as.numeric(year))
+  )
+  character_year <- kb_predict_weight(
+    weight_nereo_fit,
+    transform(rows, year = year)
+  )
   expect_identical(numeric_year$estimate, character_year$estimate)
   expect_identical(numeric_year$upper, character_year$upper)
 })
 
 test_that("a fractional year in new_data errors naming year", {
-  rows <- data.frame(site = weight_nereo_fit$data$site[1], year = 2021.5, diameter_mm = 40)
+  rows <- data.frame(
+    site = weight_nereo_fit$data$site[1],
+    year = 2021.5,
+    diameter_mm = 40
+  )
   expect_error(kb_predict_weight(weight_nereo_fit, rows), "year")
 })
 
@@ -165,7 +207,10 @@ test_that("weight predictions match their snapshots", {
     "nereo-site-year"
   )
   expect_snapshot_data(
-    kb_predict_weight(weight_macro_fit, kb_new_data(weight_macro_fit, by = "site", fronds = 10)),
+    kb_predict_weight(
+      weight_macro_fit,
+      kb_new_data(weight_macro_fit, by = "site", fronds = 10)
+    ),
     "macro-site"
   )
 })

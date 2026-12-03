@@ -6,7 +6,10 @@ test_that("valid macro carbon data passes invisibly", {
 
 test_that("errors name kb_check_data_carbon_macro()", {
   good <- data.frame(sample_mass_mg = 2.5, carbon_mass_ug = 650)
-  expect_snapshot(kb_check_data_carbon_macro(good["sample_mass_mg"]), error = TRUE)
+  expect_snapshot(
+    kb_check_data_carbon_macro(good["sample_mass_mg"]),
+    error = TRUE
+  )
 })
 
 test_that("x_name must be a string", {

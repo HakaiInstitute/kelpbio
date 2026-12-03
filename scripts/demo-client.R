@@ -99,7 +99,11 @@ totals
 kb_plot_predictions(totals)
 
 # pooled by year and by region-year
-kb_predict_biomass_canopy(fit_cover, data_survey_canopy_sim_nereo, pool_by = "year") |>
+kb_predict_biomass_canopy(
+  fit_cover,
+  data_survey_canopy_sim_nereo,
+  pool_by = "year"
+) |>
   kb_plot_predictions()
 kb_predict_biomass_canopy(
   fit_cover,

@@ -56,7 +56,14 @@ test_that("resolve_re2 conditions only where both indices are known", {
 test_that("resolve_re2 treats a fitted site and year never observed together as new", {
   param <- posterior::rvar(array(rnorm(100 * 2 * 2), dim = c(100, 2, 2)))
   sd_rvar <- posterior::rvar(matrix(rep(1, 100), ncol = 1))
-  out <- resolve_re2(param, c(1L, 2L), c(1L, 2L), c(TRUE, FALSE), "average", sd_rvar)
+  out <- resolve_re2(
+    param,
+    c(1L, 2L),
+    c(1L, 2L),
+    c(TRUE, FALSE),
+    "average",
+    sd_rvar
+  )
   expect_equal(
     posterior::draws_of(out)[, 1L],
     posterior::draws_of(param)[, 1L, 1L],
@@ -70,8 +77,16 @@ test_that("resolve_re2 takes each known cell from its own site and year", {
   sd_rvar <- posterior::rvar(matrix(rep(1, 100), ncol = 1))
   out <- resolve_re2(param, c(3L, 2L), c(1L, 2L), TRUE, "average", sd_rvar)
   draws <- posterior::draws_of(param)
-  expect_equal(posterior::draws_of(out)[, 1L], draws[, 3L, 1L], ignore_attr = TRUE)
-  expect_equal(posterior::draws_of(out)[, 2L], draws[, 2L, 2L], ignore_attr = TRUE)
+  expect_equal(
+    posterior::draws_of(out)[, 1L],
+    draws[, 3L, 1L],
+    ignore_attr = TRUE
+  )
+  expect_equal(
+    posterior::draws_of(out)[, 2L],
+    draws[, 2L, 2L],
+    ignore_attr = TRUE
+  )
 })
 
 test_that("resolve_re2 borrows the mean of the listed cells for an unknown row", {
@@ -160,7 +175,10 @@ test_that("a new site:year cell is keyed on both labels, an absent one included"
   withr::local_seed(1)
   param <- posterior::rvar(array(rnorm(400), dim = c(100, 2, 2)))
   sd <- posterior::rvar(rep(1, 100))
-  i <- structure(rep(NA_integer_, 5), labels = c("new", "new", "new", "new", "other"))
+  i <- structure(
+    rep(NA_integer_, 5),
+    labels = c("new", "new", "new", "new", "other")
+  )
   j <- structure(rep(NA_integer_, 5), labels = c("2030", "2030", NA, NA, NA))
   out <- posterior::draws_of(resolve_re2(param, i, j, FALSE, "sample", sd))
   expect_identical(out[, 1], out[, 2])

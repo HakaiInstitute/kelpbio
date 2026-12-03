@@ -8,5 +8,8 @@ test_that("fitted returns a positive, finite response-scale vector", {
 
 test_that("fitted rejects a non-fit and extra args", {
   expect_error(fitted.kb_fit(1), "must be a <kb_fit> object")
-  expect_error(fitted(weight_nereo_fit, foo = 1), class = "rlib_error_dots_nonempty")
+  expect_error(
+    fitted(weight_nereo_fit, foo = 1),
+    class = "rlib_error_dots_nonempty"
+  )
 })

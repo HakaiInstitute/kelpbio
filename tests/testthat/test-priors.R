@@ -35,7 +35,10 @@ test_that("resolve_priors rejects a non-list or unnamed priors", {
 
 test_that("resolve_priors rejects repeated prior names", {
   d <- kb_priors_weight_nereo()
-  p <- c(list(sd_site = kb_prior_exponential(1)), list(sd_site = kb_prior_exponential(2)))
+  p <- c(
+    list(sd_site = kb_prior_exponential(1)),
+    list(sd_site = kb_prior_exponential(2))
+  )
   expect_error(resolve_priors(p, d), "unique")
 })
 
@@ -44,11 +47,19 @@ test_that("resolve_priors errors name the supplied call", {
   call <- quote(kb_fit_weight_nereo())
   expect_identical(expect_error(resolve_priors(1:3, d, call = call))$call, call)
   expect_identical(
-    expect_error(resolve_priors(list(nope = kb_prior_normal(0, 1)), d, call = call))$call,
+    expect_error(resolve_priors(
+      list(nope = kb_prior_normal(0, 1)),
+      d,
+      call = call
+    ))$call,
     call
   )
   expect_identical(
-    expect_error(resolve_priors(list(sd_site = kb_prior_normal(0, 1)), d, call = call))$call,
+    expect_error(resolve_priors(
+      list(sd_site = kb_prior_normal(0, 1)),
+      d,
+      call = call
+    ))$call,
     call
   )
 })

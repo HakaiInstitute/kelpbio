@@ -84,7 +84,9 @@
     return(list(
       family = "gamma",
       response = response,
-      pars = function(mu_d, d) list(shape = shape(d), rate = shape(d) / exp(mu_d))
+      pars = function(mu_d, d) {
+        list(shape = shape(d), rate = shape(d) / exp(mu_d))
+      }
     ))
   }
   logit_p <- posterior::draws_of(presence_logit(fit, grid))
@@ -93,7 +95,11 @@
     family = "hurdle_gamma",
     response = response,
     pars = function(mu_d, d) {
-      list(logit_p = logit_p[d, ], shape = shape(d), rate = shape(d) / exp(mu_d))
+      list(
+        logit_p = logit_p[d, ],
+        shape = shape(d),
+        rate = shape(d) / exp(mu_d)
+      )
     }
   )
 }

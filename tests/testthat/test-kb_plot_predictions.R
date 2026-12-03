@@ -2,7 +2,9 @@ weight_curve <- function() {
   kb_predict_weight(weight_nereo_fit, kb_new_data(weight_nereo_fit))
 }
 
-geoms_of <- function(gg) vapply(gg$layers, function(l) class(l$geom)[1], character(1))
+geoms_of <- function(gg) {
+  vapply(gg$layers, function(l) class(l$geom)[1], character(1))
+}
 
 test_that("a continuous predictor gives a ribbon with descriptive axis titles", {
   gg <- kb_plot_predictions(weight_curve())
@@ -23,7 +25,10 @@ test_that("the weight-vs-diameter ribbon plot is visually stable", {
 test_that("a held predictor puts the grouping factor on a descriptive x axis", {
   p <- kb_predict_weight(
     weight_nereo_fit,
-    new_data = data.frame(diameter_mm = 30, site = levels(weight_nereo_fit$data$site)[1])
+    new_data = data.frame(
+      diameter_mm = 30,
+      site = levels(weight_nereo_fit$data$site)[1]
+    )
   )
   gg <- kb_plot_predictions(p)
   expect_identical(gg$labels$x, "Site")
@@ -129,7 +134,10 @@ test_that("rows not from kb_new_data() render as points, not a ribbon", {
   expect_true(any(grepl("GeomPointrange", geoms)))
   expect_false(any(grepl("GeomRibbon", geoms)))
   # the observed plants vary in diameter too, but are not a curve
-  observed <- kb_plot_predictions(kb_predict_weight(weight_nereo_fit), max_facets = Inf)
+  observed <- kb_plot_predictions(
+    kb_predict_weight(weight_nereo_fit),
+    max_facets = Inf
+  )
   geoms <- geoms_of(observed)
   expect_false(any(grepl("GeomRibbon", geoms)))
 })
@@ -146,14 +154,20 @@ test_that("max_facets caps the panels with a warning", {
 test_that("raw data can be added as a layer", {
   p <- weight_curve()
   gg <- kb_plot_predictions(p) +
-    ggplot2::geom_point(ggplot2::aes(diameter_mm, weight_kg), data = weight_nereo_fit$data)
+    ggplot2::geom_point(
+      ggplot2::aes(diameter_mm, weight_kg),
+      data = weight_nereo_fit$data
+    )
   expect_no_error(ggplot2::ggplot_build(gg))
   geoms <- geoms_of(gg)
   expect_true("GeomPoint" %in% geoms)
 })
 
 test_that("a single ungrouped row errors helpfully rather than cryptically", {
-  p <- kb_predict_weight(weight_nereo_fit, new_data = data.frame(diameter_mm = 30))
+  p <- kb_predict_weight(
+    weight_nereo_fit,
+    new_data = data.frame(diameter_mm = 30)
+  )
   expect_error(kb_plot_predictions(p), "Supply")
 })
 
@@ -295,14 +309,23 @@ test_that("a log x-axis errors over zero cover and over groups", {
   p <- kb_predict_cover_calibration(fit, kb_new_data(fit))
   expect_snapshot(kb_plot_predictions(p, log_axis = "xy"), error = TRUE)
   gg <- kb_plot_predictions(p, log_axis = "y")
-  expect_identical(gg$scales$get_scales("y")$get_transformation()$name, "log-10")
+  expect_identical(
+    gg$scales$get_scales("y")$get_transformation()$name,
+    "log-10"
+  )
   positive <- kb_predict_cover_calibration(
     fit,
     kb_new_data(fit, cover = 10^seq(-3, 0, length.out = 5))
   )
   gg <- kb_plot_predictions(positive, log_axis = "xy")
-  expect_identical(gg$scales$get_scales("x")$get_transformation()$name, "log-10")
-  expect_identical(gg$scales$get_scales("y")$get_transformation()$name, "log-10")
+  expect_identical(
+    gg$scales$get_scales("x")$get_transformation()$name,
+    "log-10"
+  )
+  expect_identical(
+    gg$scales$get_scales("y")$get_transformation()$name,
+    "log-10"
+  )
   by_site <- mean_weight_by_site()
   expect_snapshot(kb_plot_predictions(by_site, log_axis = "xy"), error = TRUE)
 })
@@ -324,12 +347,18 @@ test_that("each layout is visually stable", {
     "weight by site-year",
     kb_plot_predictions(site_year, max_facets = Inf)
   )
-  points <- kb_predict_weight(weight_nereo_fit, data.frame(diameter_mm = c(20, 40, 60)))
+  points <- kb_predict_weight(
+    weight_nereo_fit,
+    data.frame(diameter_mm = c(20, 40, 60))
+  )
   vdiffr::expect_doppelganger("weight points", kb_plot_predictions(points))
   vdiffr::expect_doppelganger(
     "weight ribbon with data",
     kb_plot_predictions(weight_curve()) +
-      ggplot2::geom_point(ggplot2::aes(diameter_mm, weight_kg), data = weight_nereo_fit$data)
+      ggplot2::geom_point(
+        ggplot2::aes(diameter_mm, weight_kg),
+        data = weight_nereo_fit$data
+      )
   )
   cover <- kb_predict_cover_calibration(
     cover_calibration_nereo_fit,
@@ -361,8 +390,14 @@ test_that("geom = 'bar' draws columns from zero with intervals", {
   expect_false("GeomPointrange" %in% geoms_of(gg))
   expect_equal(min(ggplot2::layer_scales(gg)$y$range$range), 0)
   expect_identical(geoms_of(ggplot2::autoplot(p, geom = "bar")), geoms_of(gg))
-  expect_snapshot(kb_plot_predictions(p, geom = "bar", log_axis = "y"), error = TRUE)
-  expect_snapshot(kb_plot_predictions(weight_curve(), geom = "bar"), error = TRUE)
+  expect_snapshot(
+    kb_plot_predictions(p, geom = "bar", log_axis = "y"),
+    error = TRUE
+  )
+  expect_snapshot(
+    kb_plot_predictions(weight_curve(), geom = "bar"),
+    error = TRUE
+  )
 })
 
 test_that("the column layout is visually stable", {

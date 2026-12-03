@@ -29,7 +29,10 @@ test_that("rows naming one new site share its sampled effect", {
 })
 
 test_that("an absent year column is one new year shared by every row", {
-  nd <- data.frame(diameter_mm = c(20, 40, 60), site = weight_nereo_fit$meta$site_levels[1])
+  nd <- data.frame(
+    diameter_mm = c(20, 40, 60),
+    site = weight_nereo_fit$meta$site_levels[1]
+  )
   withr::local_seed(1)
   absent <- posterior_epred(weight_nereo_fit, nd, new_levels = "sample")
   nd$year <- "new"
@@ -47,7 +50,10 @@ test_that("the default new_levels is average, so a new site needs no seed", {
 })
 
 test_that("errors name posterior_epred()", {
-  err <- expect_error(posterior_epred(weight_nereo_fit, data.frame(diameter_mm = -1)))
+  err <- expect_error(posterior_epred(
+    weight_nereo_fit,
+    data.frame(diameter_mm = -1)
+  ))
   expect_identical(err$call[[1]], quote(posterior_epred))
   err <- expect_error(posterior_epred(weight_nereo_fit, NULL, 1))
   expect_identical(err$call[[1]], quote(posterior_epred))

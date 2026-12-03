@@ -22,7 +22,10 @@ test_that("kb_predict_nitrogen honours the summary arguments and takes no new_da
 })
 
 test_that("kb_predict_nitrogen errors on other models, and the result has no plot", {
-  expect_error(kb_predict_nitrogen(weight_nereo_fit), "must be a <kb_fit_nitrogen> object")
+  expect_error(
+    kb_predict_nitrogen(weight_nereo_fit),
+    "must be a <kb_fit_nitrogen> object"
+  )
   expect_error(
     kb_plot_predictions(kb_predict_nitrogen(nitrogen_nereo_fit)),
     "Cannot infer the x-axis"

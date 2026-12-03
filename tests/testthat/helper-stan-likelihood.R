@@ -66,7 +66,11 @@ capture_stan_data <- function(fit, ...) {
 draws_from_pars <- function(draws, pars) {
   for (name in names(draws)) {
     shape <- dim(draws[[name]])
-    values <- vapply(pars, function(p) as.vector(p[[name]]), numeric(prod(shape)))
+    values <- vapply(
+      pars,
+      function(p) as.vector(p[[name]]),
+      numeric(prod(shape))
+    )
     values <- matrix(values, ncol = length(pars))
     new <- posterior::rvar(t(values))
     dim(new) <- shape

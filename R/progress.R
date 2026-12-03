@@ -188,11 +188,14 @@ bar_reporter <- function(label = "Fitting model") {
           label,
           total = total,
           format = paste(
-            "{cli::pb_spin}", label, "{cli::pb_bar}",
+            "{cli::pb_spin}",
+            label,
+            "{cli::pb_bar}",
             "{cli::pb_percent} | {cli::pb_eta_str}"
           ),
           format_done = paste(
-            "{cli::col_green(cli::symbol$tick)}", label,
+            "{cli::col_green(cli::symbol$tick)}",
+            label,
             "[{cli::pb_elapsed}]"
           ),
           clear = FALSE,

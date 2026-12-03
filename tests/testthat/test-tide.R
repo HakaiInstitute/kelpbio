@@ -1,6 +1,11 @@
 # The corrected canopy at a single slope, as a numeric vector.
 corrected <- function(canopy_area_m2, canopy_tide_height_m, slope, cap) {
-  out <- tide_corrected_canopy(canopy_area_m2, canopy_tide_height_m, posterior::rvar(slope), cap)
+  out <- tide_corrected_canopy(
+    canopy_area_m2,
+    canopy_tide_height_m,
+    posterior::rvar(slope),
+    cap
+  )
   as.vector(posterior::draws_of(out))
 }
 
@@ -11,13 +16,20 @@ test_that("tide_corrected_canopy divides canopy by one minus the tide share", {
 
 test_that("tide_corrected_canopy gives one value per draw", {
   out <- tide_corrected_canopy(50, 1, posterior::rvar(c(0.2, 0.3)), cap = 1000)
-  expect_equal(posterior::draws_of(out)[, 1], c(62.5, 50 / 0.7), ignore_attr = TRUE)
+  expect_equal(
+    posterior::draws_of(out)[, 1],
+    c(62.5, 50 / 0.7),
+    ignore_attr = TRUE
+  )
 })
 
 test_that("the correction is capped, and takes the cap past the tide limit", {
   tide <- c(0, 2, 3.5, 5)
   # 1 - 0.25 * t is 1, 0.5, 0.125, and -0.25: 50, 100, 400 (50 / 0.125), and the cap
-  expect_equal(corrected(rep(50, 4), tide, 0.25, cap = 400), c(50, 100, 400, 400))
+  expect_equal(
+    corrected(rep(50, 4), tide, 0.25, cap = 400),
+    c(50, 100, 400, 400)
+  )
   expect_equal(corrected(50, 3.5, 0.25, cap = 300), 300)
 })
 
@@ -51,21 +63,40 @@ test_that("tide_corrected_cover corrects canopy for tide and caps at the plot", 
 })
 
 test_that("zero tide height leaves the raw cover", {
-  grid <- data.frame(canopy_area_m2 = 30, plot_area_m2 = 200, canopy_tide_height_m = 0)
+  grid <- data.frame(
+    canopy_area_m2 = 30,
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 0
+  )
   cover <- tide_corrected_cover(grid, posterior::rvar(c(0.2, 0.3)))
-  expect_equal(posterior::draws_of(cover)[, 1], c(0.15, 0.15), ignore_attr = TRUE)
+  expect_equal(
+    posterior::draws_of(cover)[, 1],
+    c(0.15, 0.15),
+    ignore_attr = TRUE
+  )
 })
 
 test_that("a plot past the tide limit is fully covered unless it has no canopy", {
-  grid <- data.frame(canopy_area_m2 = c(20, 0), plot_area_m2 = 200, canopy_tide_height_m = 5)
-  cover <- posterior::draws_of(tide_corrected_cover(grid, posterior::rvar(c(0.2, 0.3))))
+  grid <- data.frame(
+    canopy_area_m2 = c(20, 0),
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 5
+  )
+  cover <- posterior::draws_of(tide_corrected_cover(
+    grid,
+    posterior::rvar(c(0.2, 0.3))
+  ))
   expect_equal(cover[, 1], c(1, 1), ignore_attr = TRUE)
   expect_equal(cover[, 2], c(0, 0), ignore_attr = TRUE)
 })
 
 test_that("presence_logit is linear in percent tide-corrected cover", {
   fit <- cover_calibration_nereo_fit
-  grid <- data.frame(canopy_area_m2 = c(0, 5), plot_area_m2 = 100, canopy_tide_height_m = 0)
+  grid <- data.frame(
+    canopy_area_m2 = c(0, 5),
+    plot_area_m2 = 100,
+    canopy_tide_height_m = 0
+  )
   logit_p <- posterior::draws_of(presence_logit(fit, grid))
   dim(logit_p) <- c(nrow(logit_p), 2L)
   intercept <- as.vector(posterior::draws_of(fit$draws$presence_intercept))

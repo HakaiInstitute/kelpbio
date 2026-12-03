@@ -18,7 +18,10 @@ test_that("kb_fit_cover_calibration_nereo returns a correctly-structured object"
     progress = "none",
     seed = 1
   )
-  expect_s3_class(fit, c("kb_fit_cover_calibration_nereo", "kb_fit_cover_calibration", "kb_fit"))
+  expect_s3_class(
+    fit,
+    c("kb_fit_cover_calibration_nereo", "kb_fit_cover_calibration", "kb_fit")
+  )
   expect_named(fit, c("draws", "diagnostics", "data", "meta"))
   expect_setequal(
     posterior::variables(fit$draws),
@@ -64,7 +67,10 @@ test_that("surveys with canopy above 2 m tide warn at fit time", {
   data <- input()
   expect_no_warning(kb_fit_cover_calibration_nereo(data, progress = "none"))
   data$canopy_tide_height_m[1] <- 3.5
-  expect_warning(kb_fit_cover_calibration_nereo(data, progress = "none"), "above 2 m")
+  expect_warning(
+    kb_fit_cover_calibration_nereo(data, progress = "none"),
+    "above 2 m"
+  )
 })
 
 test_that("an empty survey switches the presence part on, for either species", {
@@ -73,13 +79,20 @@ test_that("an empty survey switches the presence part on, for either species", {
   expect_true(any(posterior::draws_of(data$biomass_kg_m2) == 0))
   fit <- kb_fit_cover_calibration_nereo(data, progress = "none")
   expect_true(fit$meta$presence_on)
-  expect_true(all(c("presence_intercept", "presence_cover_slope") %in% fit$meta$terms$fixed))
-  expect_identical(capture_stan_data(cover_calibration_nereo_fit)$stan_data$presence_on, 1L)
+  expect_true(all(
+    c("presence_intercept", "presence_cover_slope") %in% fit$meta$terms$fixed
+  ))
+  expect_identical(
+    capture_stan_data(cover_calibration_nereo_fit)$stan_data$presence_on,
+    1L
+  )
 
   occupied <- data[colSums(posterior::draws_of(data$biomass_kg_m2)) > 0, ]
   fit <- kb_fit_cover_calibration_nereo(occupied, progress = "none")
   expect_false(fit$meta$presence_on)
-  expect_false(any(c("presence_intercept", "presence_cover_slope") %in% fit$meta$terms$fixed))
+  expect_false(any(
+    c("presence_intercept", "presence_cover_slope") %in% fit$meta$terms$fixed
+  ))
 })
 
 test_that("empty surveys all below the occupied surveys in cover warn", {
@@ -87,15 +100,24 @@ test_that("empty surveys all below the occupied surveys in cover warn", {
   data <- input()
   empty <- colSums(posterior::draws_of(data$biomass_kg_m2)) == 0
   data$canopy_area_m2[empty] <- 0
-  expect_warning(kb_fit_cover_calibration_nereo(data, progress = "none"), "presence_cover_slope")
+  expect_warning(
+    kb_fit_cover_calibration_nereo(data, progress = "none"),
+    "presence_cover_slope"
+  )
   data$canopy_area_m2[empty] <- data$plot_area_m2[empty]
   expect_no_warning(kb_fit_cover_calibration_nereo(data, progress = "none"))
 })
 
 test_that("prior_only switches the likelihood off in the Stan data", {
-  expect_identical(capture_stan_data(cover_calibration_nereo_fit)$stan_data$prior_only, 0L)
   expect_identical(
-    capture_stan_data(cover_calibration_nereo_fit, prior_only = TRUE)$stan_data$prior_only,
+    capture_stan_data(cover_calibration_nereo_fit)$stan_data$prior_only,
+    0L
+  )
+  expect_identical(
+    capture_stan_data(
+      cover_calibration_nereo_fit,
+      prior_only = TRUE
+    )$stan_data$prior_only,
     1L
   )
 })
@@ -117,7 +139,10 @@ test_that("zero-row data is accepted under prior_only", {
 test_that("data and prior errors name kb_fit_cover_calibration_nereo()", {
   local_fit_stan_stub(cover_calibration_nereo_fit)
   err <- expect_error(
-    kb_fit_cover_calibration_nereo(data.frame(site = "a", year = "2020"), progress = "none"),
+    kb_fit_cover_calibration_nereo(
+      data.frame(site = "a", year = "2020"),
+      progress = "none"
+    ),
     "biomass_kg_m2"
   )
   expect_identical(err$call[[1]], quote(kb_fit_cover_calibration_nereo))

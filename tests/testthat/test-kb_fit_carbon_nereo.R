@@ -26,7 +26,10 @@ test_that("the fit records the species, a derived response, and no effects", {
 
 test_that("prior_only switches the likelihood off in the Stan data", {
   expect_identical(capture_stan_data(carbon_nereo_fit)$stan_data$prior_only, 0L)
-  expect_identical(capture_stan_data(carbon_nereo_fit, prior_only = TRUE)$stan_data$prior_only, 1L)
+  expect_identical(
+    capture_stan_data(carbon_nereo_fit, prior_only = TRUE)$stan_data$prior_only,
+    1L
+  )
 })
 
 test_that("zero-row data is accepted under prior_only", {
@@ -46,7 +49,10 @@ test_that("zero-row data is accepted under prior_only", {
 test_that("data and prior errors name kb_fit_carbon_nereo()", {
   local_fit_stan_stub(carbon_nereo_fit)
   err <- expect_error(
-    kb_fit_carbon_nereo(data.frame(site = "a", year = "2020"), progress = "none"),
+    kb_fit_carbon_nereo(
+      data.frame(site = "a", year = "2020"),
+      progress = "none"
+    ),
     "carbon_mass_ug"
   )
   expect_identical(err$call[[1]], quote(kb_fit_carbon_nereo))

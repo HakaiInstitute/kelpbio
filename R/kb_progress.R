@@ -25,5 +25,6 @@
 #' kb_progress(progress_dir)
 kb_progress <- function(progress_dir) {
   chk::chk_string(progress_dir)
-  read_prediction_progress(progress_dir) %||% read_progress_fraction(progress_dir)
+  read_prediction_progress(progress_dir) %||%
+    read_progress_fraction(progress_dir)
 }

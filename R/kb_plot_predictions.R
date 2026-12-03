@@ -172,7 +172,11 @@ kb_plot_predictions <- function(
         position = dodge
       ) +
       ggplot2::geom_linerange(
-        ggplot2::aes(ymin = .data$lower, ymax = .data$upper, group = .data$.row),
+        ggplot2::aes(
+          ymin = .data$lower,
+          ymax = .data$upper,
+          group = .data$.row
+        ),
         position = dodge
       )
   } else {

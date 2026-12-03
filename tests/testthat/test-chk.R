@@ -6,7 +6,10 @@ test_that(".chk_kb_fit passes a fit through invisibly and errors on a non-fit", 
 
 test_that(".chk_kb_fit with class kb_fit_weight passes a fit through invisibly and errors on a non-fit", {
   expect_invisible(.chk_kb_fit(weight_nereo_fit, "kb_fit_weight"))
-  expect_identical(.chk_kb_fit(weight_nereo_fit, "kb_fit_weight"), weight_nereo_fit)
+  expect_identical(
+    .chk_kb_fit(weight_nereo_fit, "kb_fit_weight"),
+    weight_nereo_fit
+  )
   expect_snapshot(error = TRUE, .chk_kb_fit(1, "kb_fit_weight"))
 })
 
@@ -58,7 +61,10 @@ test_that(".chk_progress_dir errors on a directory that cannot be written to", {
   d <- withr::local_tempdir()
   Sys.chmod(d, "0555")
   withr::defer(Sys.chmod(d, "0755"))
-  skip_if(file.access(d, mode = 2L) == 0L, "running with write access to every directory")
+  skip_if(
+    file.access(d, mode = 2L) == 0L,
+    "running with write access to every directory"
+  )
   expect_error(.chk_progress_dir(d), "writable")
 })
 
@@ -136,9 +142,15 @@ test_that(".chk_representative_site passes NULL/known sites and errors on unknow
 
 test_that(".chk_representative_site_fits shows the expected list form", {
   fits <- c("weight", "size")
-  expect_identical(.chk_representative_site_fits(list(weight = "a"), fits), list(weight = "a"))
+  expect_identical(
+    .chk_representative_site_fits(list(weight = "a"), fits),
+    list(weight = "a")
+  )
   expect_snapshot(error = TRUE, .chk_representative_site_fits(list("a"), fits))
-  expect_snapshot(error = TRUE, .chk_representative_site_fits(list(size = "a"), "weight"))
+  expect_snapshot(
+    error = TRUE,
+    .chk_representative_site_fits(list(size = "a"), "weight")
+  )
 })
 
 test_that(".chk_observed_data rejects a fit with no rows to predict at", {
@@ -152,14 +164,20 @@ test_that(".chk_observed_data rejects a fit with no rows to predict at", {
 test_that(".chk_occupied_survey errors when no survey has plants", {
   data <- data.frame(biomass_kg_m2 = c(0, 2))
   expect_invisible(.chk_occupied_survey(data, prior_only = FALSE))
-  expect_snapshot(error = TRUE, .chk_occupied_survey(data[1, , drop = FALSE], prior_only = FALSE))
+  expect_snapshot(
+    error = TRUE,
+    .chk_occupied_survey(data[1, , drop = FALSE], prior_only = FALSE)
+  )
 })
 
 test_that(".chk_fit_rows points zero-row data to prior_only", {
   data <- data.frame(x = 1)
   expect_invisible(.chk_fit_rows(data, prior_only = FALSE))
   expect_invisible(.chk_fit_rows(data[0, , drop = FALSE], prior_only = TRUE))
-  expect_snapshot(error = TRUE, .chk_fit_rows(data[0, , drop = FALSE], prior_only = FALSE))
+  expect_snapshot(
+    error = TRUE,
+    .chk_fit_rows(data[0, , drop = FALSE], prior_only = FALSE)
+  )
 })
 
 test_that(".chk_new_data errors name the invalid predictor column", {
@@ -183,7 +201,10 @@ test_that(".chk_new_data errors name the invalid predictor column", {
 
 test_that(".chk_kb_fit with class kb_fit_size passes a size fit through and errors otherwise", {
   expect_invisible(.chk_kb_fit(size_nereo_fit, "kb_fit_size"))
-  expect_error(.chk_kb_fit(weight_nereo_fit, "kb_fit_size"), "must be a <kb_fit_size> object")
+  expect_error(
+    .chk_kb_fit(weight_nereo_fit, "kb_fit_size"),
+    "must be a <kb_fit_size> object"
+  )
 })
 
 test_that(".chk_kb_fit_grouped errors for a non-fit and a model without groups", {
@@ -194,10 +215,18 @@ test_that(".chk_kb_fit_grouped errors for a non-fit and a model without groups",
 
 test_that(".chk_grid_dots accepts the predictor and grouping values and rejects others", {
   expect_invisible(.chk_grid_dots(weight_nereo_fit, list(), NULL))
-  expect_invisible(.chk_grid_dots(weight_nereo_fit, list(diameter_mm = 30), NULL))
+  expect_invisible(.chk_grid_dots(
+    weight_nereo_fit,
+    list(diameter_mm = 30),
+    NULL
+  ))
   expect_invisible(.chk_grid_dots(weight_macro_fit, list(fronds = 1:3), NULL))
   expect_invisible(.chk_grid_dots(weight_nereo_fit, list(year = 2021), "site"))
-  expect_invisible(.chk_grid_dots(size_nereo_fit, list(site = "a", year = "2020"), NULL))
+  expect_invisible(.chk_grid_dots(
+    size_nereo_fit,
+    list(site = "a", year = "2020"),
+    NULL
+  ))
   expect_snapshot(
     error = TRUE,
     .chk_grid_dots(weight_nereo_fit, list(fronds = 3), NULL)
@@ -234,39 +263,67 @@ test_that(".chk_grid_dots accepts the predictor and grouping values and rejects 
 })
 test_that(".chk_kb_fit with class kb_fit_wetdry passes a wet/dry fit through and errors otherwise", {
   expect_invisible(.chk_kb_fit(wetdry_macro_fit, "kb_fit_wetdry"))
-  expect_error(.chk_kb_fit(weight_nereo_fit, "kb_fit_wetdry"), "must be a <kb_fit_wetdry> object")
+  expect_error(
+    .chk_kb_fit(weight_nereo_fit, "kb_fit_wetdry"),
+    "must be a <kb_fit_wetdry> object"
+  )
 })
 
 test_that(".chk_kb_fit with class kb_fit_carbon passes a carbon fit through and errors otherwise", {
   expect_invisible(.chk_kb_fit(carbon_macro_fit, "kb_fit_carbon"))
-  expect_error(.chk_kb_fit(wetdry_macro_fit, "kb_fit_carbon"), "must be a <kb_fit_carbon> object")
+  expect_error(
+    .chk_kb_fit(wetdry_macro_fit, "kb_fit_carbon"),
+    "must be a <kb_fit_carbon> object"
+  )
 })
 
 test_that(".chk_same_species and .chk_same_ndraws name the fits", {
-  expect_invisible(.chk_same_species(list(weight = weight_nereo_fit, size = size_nereo_fit)))
+  expect_invisible(.chk_same_species(list(
+    weight = weight_nereo_fit,
+    size = size_nereo_fit
+  )))
   expect_snapshot(
     .chk_same_species(list(weight = weight_nereo_fit, size = weight_macro_fit)),
     error = TRUE
   )
-  expect_invisible(.chk_same_ndraws(list(weight = weight_nereo_fit, size = size_nereo_fit)))
+  expect_invisible(.chk_same_ndraws(list(
+    weight = weight_nereo_fit,
+    size = size_nereo_fit
+  )))
   expect_snapshot(
-    .chk_same_ndraws(list(weight = weight_nereo_fit, size = fit_size_sim_nereo)),
+    .chk_same_ndraws(list(
+      weight = weight_nereo_fit,
+      size = fit_size_sim_nereo
+    )),
     error = TRUE
   )
 })
 
 
 test_that(".chk_kb_fit with class kb_fit_cover_calibration passes a cover calibration fit through and errors otherwise", {
-  expect_invisible(.chk_kb_fit(cover_calibration_macro_fit, "kb_fit_cover_calibration"))
-  expect_error(.chk_kb_fit(carbon_macro_fit, "kb_fit_cover_calibration"), "must be a <kb_fit_cover_calibration> object")
+  expect_invisible(.chk_kb_fit(
+    cover_calibration_macro_fit,
+    "kb_fit_cover_calibration"
+  ))
+  expect_error(
+    .chk_kb_fit(carbon_macro_fit, "kb_fit_cover_calibration"),
+    "must be a <kb_fit_cover_calibration> object"
+  )
 })
 
 test_that(".chk_cover_survey errors name the survey column", {
-  good <- data.frame(canopy_area_m2 = 40, plot_area_m2 = 200, canopy_tide_height_m = 0.5)
+  good <- data.frame(
+    canopy_area_m2 = 40,
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 0.5
+  )
   expect_invisible(.chk_cover_survey(good))
   expect_snapshot(
     error = TRUE,
-    .chk_cover_survey(good[c("canopy_area_m2", "plot_area_m2")], x_name = "`new_data`")
+    .chk_cover_survey(
+      good[c("canopy_area_m2", "plot_area_m2")],
+      x_name = "`new_data`"
+    )
   )
   bad <- good
   bad$canopy_area_m2 <- 300
@@ -278,29 +335,52 @@ test_that(".chk_cover_survey errors name the survey column", {
 })
 
 test_that(".chk_cover_survey checks biomass_sd_kg_m2 where present", {
-  good <- data.frame(canopy_area_m2 = 40, plot_area_m2 = 200, canopy_tide_height_m = 0.5)
+  good <- data.frame(
+    canopy_area_m2 = 40,
+    plot_area_m2 = 200,
+    canopy_tide_height_m = 0.5
+  )
   expect_invisible(.chk_cover_survey(transform(good, biomass_sd_kg_m2 = 0.2)))
   expect_snapshot(
     error = TRUE,
-    .chk_cover_survey(transform(good, biomass_sd_kg_m2 = -1), x_name = "`new_data`")
+    .chk_cover_survey(
+      transform(good, biomass_sd_kg_m2 = -1),
+      x_name = "`new_data`"
+    )
   )
 })
 
 test_that(".chk_canopy_maps errors name the survey column", {
   good <- data.frame(
-    site = "a", year = "2020", canopy_area_m2 = 100, canopy_tide_height_m = 0.5, classified_area_m2 = 1e4
+    site = "a",
+    year = "2020",
+    canopy_area_m2 = 100,
+    canopy_tide_height_m = 0.5,
+    classified_area_m2 = 1e4
   )
   expect_invisible(.chk_canopy_maps(good))
-  expect_error(.chk_canopy_maps(good[setdiff(names(good), "classified_area_m2")]), "classified_area_m2")
-  expect_snapshot(
-    error = TRUE,
-    .chk_canopy_maps(good[c("site", "year", "canopy_area_m2")], x_name = "`new_data`")
+  expect_error(
+    .chk_canopy_maps(good[setdiff(names(good), "classified_area_m2")]),
+    "classified_area_m2"
   )
   expect_snapshot(
     error = TRUE,
-    .chk_canopy_maps(transform(good, classified_area_m2 = 50), x_name = "`new_data`")
+    .chk_canopy_maps(
+      good[c("site", "year", "canopy_area_m2")],
+      x_name = "`new_data`"
+    )
   )
-  expect_error(.chk_canopy_maps(transform(good, classified_area_m2 = 0)), "classified_area_m2")
+  expect_snapshot(
+    error = TRUE,
+    .chk_canopy_maps(
+      transform(good, classified_area_m2 = 50),
+      x_name = "`new_data`"
+    )
+  )
+  expect_error(
+    .chk_canopy_maps(transform(good, classified_area_m2 = 0)),
+    "classified_area_m2"
+  )
   expect_error(.chk_canopy_maps(transform(good, year = NA)), "year")
   expect_error(.chk_canopy_maps(1), "must be a data.frame")
 })
@@ -316,10 +396,22 @@ test_that(".chk_pool_by names a missing or non-grouping column", {
 test_that(".chk_measure_fits requires the fits a measure needs", {
   expect_invisible(.chk_measure_fits("wet", NULL, NULL, NULL))
   expect_error(.chk_measure_fits("dry", NULL, NULL, NULL), "wetdry")
-  expect_error(.chk_measure_fits("carbon", wetdry_nereo_fit, NULL, NULL), "carbon")
-  expect_error(.chk_measure_fits("nitrogen", wetdry_nereo_fit, NULL, NULL), "nitrogen")
-  expect_error(.chk_measure_fits("dry", carbon_nereo_fit, NULL, NULL), "kb_fit_wetdry")
-  expect_error(.chk_measure_fits("wet", NULL, NULL, carbon_nereo_fit), "kb_fit_nitrogen")
+  expect_error(
+    .chk_measure_fits("carbon", wetdry_nereo_fit, NULL, NULL),
+    "carbon"
+  )
+  expect_error(
+    .chk_measure_fits("nitrogen", wetdry_nereo_fit, NULL, NULL),
+    "nitrogen"
+  )
+  expect_error(
+    .chk_measure_fits("dry", carbon_nereo_fit, NULL, NULL),
+    "kb_fit_wetdry"
+  )
+  expect_error(
+    .chk_measure_fits("wet", NULL, NULL, carbon_nereo_fit),
+    "kb_fit_nitrogen"
+  )
 })
 
 test_that(".chk_sampling_dots rejects sampler arguments kelpbio sets, naming the replacement", {
@@ -363,8 +455,14 @@ test_that(".chk_finite, .chk_rows, and .chk_new_data_groups name the problem", {
   expect_invisible(.chk_rows(data.frame(x = 1)))
   expect_invisible(.chk_new_data_groups(data.frame(site = "a", year = 2020)))
   expect_snapshot(error = TRUE, .chk_finite(c(1, Inf), "`x`"))
-  expect_snapshot(error = TRUE, .chk_rows(data.frame(x = numeric(0)), "`new_data`"))
-  expect_snapshot(error = TRUE, .chk_new_data_groups(data.frame(site = c("a", NA))))
+  expect_snapshot(
+    error = TRUE,
+    .chk_rows(data.frame(x = numeric(0)), "`new_data`")
+  )
+  expect_snapshot(
+    error = TRUE,
+    .chk_new_data_groups(data.frame(site = c("a", NA)))
+  )
 })
 
 test_that("measure checks reject infinite values", {
@@ -417,7 +515,10 @@ test_that(".chk_id_column allows numeric year and survey_id only", {
   expect_invisible(.chk_id_column(2021, "year"))
   expect_invisible(.chk_id_column(1.5, "survey_id"))
   expect_error(.chk_id_column(2021.5, "year", "`year`"), "year")
-  expect_error(.chk_id_column(TRUE, "survey_id", "`survey_id`"), "character, factor, or numeric")
+  expect_error(
+    .chk_id_column(TRUE, "survey_id", "`survey_id`"),
+    "character, factor, or numeric"
+  )
   expect_error(.chk_id_column(1, "site", "`site`"), "site")
 })
 

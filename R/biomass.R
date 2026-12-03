@@ -1,13 +1,23 @@
 # Per-draw factor converting wet biomass to the requested measure: 1 for wet,
 # the expected dry:wet ratio for dry, and that times the expected carbon or
 # nitrogen fraction and `element_scale` (1000 for grams) for carbon or nitrogen.
-measure_factor <- function(measure, wetdry, carbon, nitrogen, element_scale = 1) {
+measure_factor <- function(
+  measure,
+  wetdry,
+  carbon,
+  nitrogen,
+  element_scale = 1
+) {
   switch(
     measure,
     wet = 1,
     dry = population_draws(wetdry),
-    carbon = population_draws(wetdry) * population_draws(carbon) * element_scale,
-    nitrogen = population_draws(wetdry) * population_draws(nitrogen) * element_scale
+    carbon = population_draws(wetdry) *
+      population_draws(carbon) *
+      element_scale,
+    nitrogen = population_draws(wetdry) *
+      population_draws(nitrogen) *
+      element_scale
   )
 }
 
@@ -44,7 +54,13 @@ derived_response <- function(measure, per_area) {
 # rows of a group that share those columns are averaged before summing, so
 # repeated maps of one site-year count once. Summing draws, not summaries,
 # keeps the limits of a group's total correct.
-pool_draws_by <- function(grid, draws, pool_by, area = NULL, average_by = NULL) {
+pool_draws_by <- function(
+  grid,
+  draws,
+  pool_by,
+  area = NULL,
+  average_by = NULL
+) {
   keys <- tibble::as_tibble(grid)[pool_by]
   if (length(pool_by)) {
     groups <- dplyr::distinct(keys)
@@ -53,22 +69,36 @@ pool_draws_by <- function(grid, draws, pool_by, area = NULL, average_by = NULL) 
     sort_keys <- lapply(groups, function(x) {
       if (is.character(x)) list(tolower(x), x) else list(x)
     })
-    ord <- do.call(order, c(unlist(sort_keys, recursive = FALSE), method = "radix"))
+    ord <- do.call(
+      order,
+      c(unlist(sort_keys, recursive = FALSE), method = "radix")
+    )
     groups <- groups[ord, , drop = FALSE]
-    id <- match(do.call(paste, c(keys, sep = "\r")), do.call(paste, c(groups, sep = "\r")))
+    id <- match(
+      do.call(paste, c(keys, sep = "\r")),
+      do.call(paste, c(groups, sep = "\r"))
+    )
   } else {
     groups <- tibble::tibble(.rows = 1L)
     id <- rep(1L, nrow(grid))
   }
   if (length(average_by)) {
-    cell <- do.call(paste, c(list(id), tibble::as_tibble(grid)[average_by], sep = "\r"))
+    cell <- do.call(
+      paste,
+      c(list(id), tibble::as_tibble(grid)[average_by], sep = "\r")
+    )
     draws <- sweep(draws, 2L, as.vector(table(cell)[cell]), "/")
   }
   # rowsum() orders by ascending id, which is the order of `groups`.
   sums <- t(rowsum(t(draws), id))
   if (!is.null(area)) {
     if (!is.matrix(area)) {
-      area <- matrix(area, nrow = nrow(draws), ncol = length(area), byrow = TRUE)
+      area <- matrix(
+        area,
+        nrow = nrow(draws),
+        ncol = length(area),
+        byrow = TRUE
+      )
     }
     sums <- sums / t(rowsum(t(area), id))
   }

@@ -152,6 +152,11 @@ test_that("log_lik agrees with the Stan model's likelihood for every model", {
   for (fit in fits) {
     stan <- stan_log_lik(fit)
     gap <- rowSums(log_lik(stan$fit)) - stan$lp
-    expect_equal(gap, rep(gap[1], length(gap)), tolerance = 1e-8, label = paste(c(class(fit)[1], fit$meta$form), collapse = " "))
+    expect_equal(
+      gap,
+      rep(gap[1], length(gap)),
+      tolerance = 1e-8,
+      label = paste(c(class(fit)[1], fit$meta$form), collapse = " ")
+    )
   }
 })

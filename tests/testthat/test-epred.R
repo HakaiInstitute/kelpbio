@@ -33,15 +33,25 @@ test_that("the wet/dry and carbon means are the inverse logit", {
     lp <- lp_rvar(fit, c(-2.4, -1))
     out <- .epred(fit, lp)
     expect_s3_class(out, "rvar")
-    expect_equal(posterior::draws_of(out), stats::plogis(posterior::draws_of(lp)))
+    expect_equal(
+      posterior::draws_of(out),
+      stats::plogis(posterior::draws_of(lp))
+    )
   }
 })
 
 test_that("cover calibration expectation multiplies mu by the presence probability", {
   fit <- cover_calibration_nereo_fit
-  grid <- data.frame(canopy_area_m2 = c(0, 5), plot_area_m2 = 100, canopy_tide_height_m = 0)
+  grid <- data.frame(
+    canopy_area_m2 = c(0, 5),
+    plot_area_m2 = 100,
+    canopy_tide_height_m = 0
+  )
   lp <- .linpred(fit, grid, new_levels = "average")
-  expect_equal(.epred(fit, lp, grid = grid), exp(lp) / (1 + exp(-presence_logit(fit, grid))))
+  expect_equal(
+    .epred(fit, lp, grid = grid),
+    exp(lp) / (1 + exp(-presence_logit(fit, grid)))
+  )
   expect_equal(.epred(fit, lp, expectation = FALSE, grid = grid), exp(lp))
   fit$meta$presence_on <- FALSE
   expect_equal(.epred(fit, lp, grid = grid), exp(lp))
