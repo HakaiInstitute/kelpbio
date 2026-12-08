@@ -104,3 +104,14 @@ test_that("presence_logit is linear in percent tide-corrected cover", {
   expect_equal(logit_p[, 1], intercept)
   expect_equal(logit_p[, 2], intercept + slope * 5)
 })
+
+test_that("median_slope_cover corrects canopy at the median slope, capped", {
+  data <- data.frame(
+    canopy_area_m2 = c(50, 0, 50, 50),
+    canopy_tide_height_m = c(1, 2, 0, 5),
+    plot_area_m2 = c(200, 200, 100, 100)
+  )
+  # median slope 0.2: 50 / 0.8, zero canopy, no tide, and past the tide limit
+  slope <- posterior::rvar(c(0.1, 0.2, 0.3))
+  expect_equal(median_slope_cover(data, slope), c(62.5 / 200, 0, 0.5, 1))
+})

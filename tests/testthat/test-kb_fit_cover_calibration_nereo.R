@@ -45,12 +45,28 @@ test_that("the fit records the species, response, predictor, and no site:year", 
   fit <- kb_fit_cover_calibration_nereo(input(), progress = "none")
   expect_identical(fit$meta$species, "nereocystis")
   expect_identical(fit$meta$response, "biomass_kg_m2")
-  # curves run over tide-corrected cover, which the data do not hold
+  # curves run over tide-corrected cover, which the stored data hold
   expect_identical(fit$meta[["predictor"]], "cover")
   expect_identical(fit$meta$predictor_range, c(0, 1))
   expect_identical(fit$meta$informative_priors, "tide_height_slope")
   expect_false(fit$meta$site_year_on)
   expect_identical(fit$meta$terms$random, c("site_effect", "year_effect"))
+})
+
+test_that("the stored data hold each survey's cover at the median tide slope", {
+  local_fit_stan_stub(cover_calibration_nereo_fit)
+  data <- input()
+  data$canopy_area_m2[1] <- 0
+  fit <- kb_fit_cover_calibration_nereo(data, progress = "none")
+  slope <- stats::median(posterior::draws_of(fit$draws$tide_height_slope))
+  expected <- pmin(
+    fit$data$canopy_area_m2 / (1 - slope * fit$data$canopy_tide_height_m),
+    fit$data$plot_area_m2
+  ) /
+    fit$data$plot_area_m2
+  expect_equal(fit$data$cover, expected)
+  expect_identical(fit$data$cover[1], 0)
+  expect_true(all(fit$data$cover >= 0 & fit$data$cover <= 1))
 })
 
 test_that("surveys without plot cover are not fitted, with a message", {

@@ -40,6 +40,20 @@ tide_corrected_cover <- function(grid, tide_height_slope) {
   canopy / grid$plot_area_m2
 }
 
+# Each survey's tide-corrected cover at the posterior median of
+# `tide_height_slope` (an rvar), with the correction and cap of
+# tide_corrected_canopy(): a point value stored with the fit, so the observed
+# surveys can be plotted on the calibration's curves.
+median_slope_cover <- function(data, tide_height_slope) {
+  slope <- stats::median(posterior::draws_of(tide_height_slope))
+  canopy <- cap_canopy(
+    data$canopy_area_m2,
+    1 - slope * data$canopy_tide_height_m,
+    data$plot_area_m2
+  )
+  canopy / data$plot_area_m2
+}
+
 # The cover calibration's log odds that a plot holds plants (rvar, one element
 # per row of `grid`), as in inst/stan/cover_calibration.stan: the slope is per
 # percentage point of cover.

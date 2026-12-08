@@ -168,6 +168,19 @@ kb_predict_cover_calibration(fit_cover, kb_new_data(fit_cover)) |>
   kb_plot_predictions()
 ```
 
+The fit's data hold each survey's [tide-corrected cover](https://hakaiinstitute.github.io/kelpbio/articles/methods.html#cover-calibration) and mean biomass, so the observations can be added to the curve as a layer.
+
+```{r}
+kb_predict_cover_calibration(fit_cover, kb_new_data(fit_cover, by = "site")) |>
+  kb_plot_predictions() +
+  geom_point(
+    data = fit_cover$data,
+    aes(x = cover, y = biomass_kg_m2),
+    alpha = 0.3,
+    inherit.aes = FALSE
+  )
+```
+
 ### Total biomass
 
 The cover calibration model is applied to each canopy map to estimate its total biomass.

@@ -73,6 +73,7 @@ fit_cover_calibration_model <- function(
     ...,
     call = call
   )
+  data$cover <- median_slope_cover(data, core$draws$tide_height_slope)
 
   new_kb_fit(
     core,
@@ -90,7 +91,8 @@ fit_cover_calibration_model <- function(
       presence_on = presence_on,
       response = "biomass_kg_m2",
       # Curves run over tide-corrected cover, a proportion of the plot, which
-      # the data do not hold as a column (it depends on the fitted tide_height_slope).
+      # depends on the fitted tide_height_slope; the stored data hold it at the
+      # posterior median slope, for plotting the surveys on the curves.
       predictor = "cover",
       predictor_range = c(0, 1),
       # Its default prior is the published tide response (Timmer et al. 2024)
