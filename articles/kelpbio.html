@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kelpbio</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -325,13 +325,26 @@ satellite imagery) within the plot bounding the survey.</p>
 <span><span class="fu"><a href="../reference/kb_predict_cover_calibration.html">kb_predict_cover_calibration</a></span><span class="op">(</span><span class="va">fit_cover</span>, <span class="fu"><a href="../reference/kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">fit_cover</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/kb_plot_predictions.html">kb_plot_predictions</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="kelpbio_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="672"></p>
+<p>The fit’s data hold each survey’s <a href="https://hakaiinstitute.github.io/kelpbio/articles/methods.html#cover-calibration">tide-corrected
+cover</a> and mean biomass, so the observations can be added to the
+curve as a layer.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/kb_predict_cover_calibration.html">kb_predict_cover_calibration</a></span><span class="op">(</span><span class="va">fit_cover</span>, <span class="fu"><a href="../reference/kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">fit_cover</span>, by <span class="op">=</span> <span class="st">"site"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/kb_plot_predictions.html">kb_plot_predictions</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">fit_cover</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cover</span>, y <span class="op">=</span> <span class="va">biomass_kg_m2</span><span class="op">)</span>,</span>
+<span>    alpha <span class="op">=</span> <span class="fl">0.3</span>,</span>
+<span>    inherit.aes <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="kelpbio_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="total-biomass">Total biomass<a class="anchor" aria-label="anchor" href="#total-biomass"></a>
 </h3>
 <p>The cover calibration model is applied to each canopy map to estimate
 its total biomass.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_survey_canopy_sim_nereo</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 49 × 6</span></span></span>
 <span><span class="co">#&gt;    site      year  canopy_area_m2 canopy_tide_height_m classified_area_m2 region</span></span>
@@ -369,11 +382,11 @@ its total biomass.</p>
 <span><span class="co">#&gt; <span style="color: #949494;">#   estimate &lt;dbl&gt;, lower &lt;dbl&gt;, upper &lt;dbl&gt;</span></span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/kb_plot_predictions.html">kb_plot_predictions</a></span><span class="op">(</span><span class="va">totals</span>, geom <span class="op">=</span> <span class="st">"bar"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="kelpbio_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="kelpbio_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="864"></p>
 <p><code>pool_by</code> pools the estimates by group, in this case to
 give the total biomass in each year and region, summed across sites,
 with the uncertainty of the sum.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/kb_predict_biomass_canopy.html">kb_predict_biomass_canopy</a></span><span class="op">(</span></span>
 <span>  <span class="va">fit_cover</span>,</span>
@@ -381,7 +394,7 @@ with the uncertainty of the sum.</p>
 <span>  pool_by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"region"</span>, <span class="st">"year"</span><span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/kb_plot_predictions.html">kb_plot_predictions</a></span><span class="op">(</span>geom <span class="op">=</span> <span class="st">"bar"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="kelpbio_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="864"></p>
+<p><img src="kelpbio_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="864"></p>
 <p>See the <a href="https://hakaiinstitute.github.io/kelpbio/articles/methods.html#survey-design">methods
 article</a> for more detail, including a diagram of a typical survey
 layout that shows how a plot relates to its site.</p>
@@ -392,7 +405,7 @@ layout that shows how a plot relates to its site.</p>
 <p>A wet/dry model fit converts wet to dry biomass, a carbon model fit
 converts dry biomass to carbon, and a nitrogen model fit converts dry
 biomass to nitrogen.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kb_predict_biomass_canopy.html">kb_predict_biomass_canopy</a></span><span class="op">(</span></span>
 <span>  <span class="va">fit_cover</span>,</span>
 <span>  <span class="va">data_survey_canopy_sim_nereo</span>,</span>
@@ -429,7 +442,7 @@ weight allometry or tissue samples for the dry:wet ratio and carbon
 fraction. There is a pre-fit model for every sub-model, including the
 cover calibration, so canopy biomass can be estimated from a canopy map
 alone.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/kb_predict_biomass_in_situ.html">kb_predict_biomass_in_situ</a></span><span class="op">(</span></span>
 <span>  <span class="fu">kelpbiodata</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/kelpbiodata/man/fit_weight_hakai_nereo.html" class="external-link">fit_weight_hakai_nereo</a></span>,</span>
@@ -456,7 +469,7 @@ at only a couple of sites, combining them with the kelpbiodata Hakai
 Institute weight data gives a better estimate of the general weight
 allometry relationship, while the site-level random effect still gives
 an estimate for each site of interest from the user’s data.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_weight</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
 <span>  <span class="fu">kelpbiodata</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/kelpbiodata/man/data_weight_hakai_nereo.html" class="external-link">data_weight_hakai_nereo</a></span>,</span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">data_weight_sim_nereo</span>, <span class="va">site</span> <span class="op"><a href="https://mc-stan.org/posterior/reference/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"otter_cove"</span>, <span class="st">"gull_rock"</span><span class="op">)</span><span class="op">)</span></span>
@@ -489,7 +502,7 @@ census), a size model is not needed, and <code>per_area = FALSE</code>
 gives the total biomass in the surveyed area. The uncertainty in biomass
 then comes only from the weight model. When every plant in a site is
 counted and measured, no calibration is needed.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_size_census_sim_nereo</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6,022 × 3</span></span></span>
 <span><span class="co">#&gt;    survey_id         diameter_mm partial</span></span>
@@ -543,7 +556,7 @@ counted and measured, no calibration is needed.</p>
 <p>Every counted <em>Macrocystis</em> plant has its fronds recorded, so
 a size census is always used in place of a size model. The calibration
 and totals follow as for <em>Nereocystis</em>.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">biomass_macro</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kb_predict_biomass_in_situ.html">kb_predict_biomass_in_situ</a></span><span class="op">(</span></span>
 <span>  <span class="va">fit_weight_sim_macro</span>,</span>

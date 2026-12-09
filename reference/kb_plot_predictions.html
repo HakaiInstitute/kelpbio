@@ -9,7 +9,7 @@ kb_predict_*() function)."><meta property="og:image" content="https://hakaiinsti
 
     <a class="navbar-brand me-2" href="../index.html">kelpbio</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -148,19 +148,31 @@ columns with intervals. The result is a <code>ggplot</code> that can be extended
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-plt img"><img src="kb_plot_predictions-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Add the surveys a cover calibration was fitted to, at their tide-corrected</span></span></span>
+<span class="r-in"><span><span class="co"># cover:</span></span></span>
+<span class="r-in"><span><span class="va">cover_fit</span> <span class="op">&lt;-</span> <span class="va">fit_cover_calibration_sim_nereo</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="kb_predict_cover_calibration.html">kb_predict_cover_calibration</a></span><span class="op">(</span><span class="va">cover_fit</span>, <span class="fu"><a href="kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">cover_fit</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">kb_plot_predictions</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">cover</span>, <span class="va">biomass_kg_m2</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    data <span class="op">=</span> <span class="va">cover_fit</span><span class="op">$</span><span class="va">data</span>,</span></span>
+<span class="r-in"><span>    alpha <span class="op">=</span> <span class="fl">0.3</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-plt img"><img src="kb_plot_predictions-3.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Expected size by site (pointrange):</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="kb_predict_size.html">kb_predict_size</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">fit_size_sim_nereo</span>,</span></span>
 <span class="r-in"><span>  <span class="fu"><a href="kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">fit_size_sim_nereo</span>, by <span class="op">=</span> <span class="st">"site"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">kb_plot_predictions</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="kb_plot_predictions-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="kb_plot_predictions-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Weight at a reference diameter by site (pointrange, sites on the y-axis):</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="kb_predict_weight.html">kb_predict_weight</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fu"><a href="kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">fit</span>, by <span class="op">=</span> <span class="st">"site"</span>, diameter_mm <span class="op">=</span> <span class="fl">30</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">kb_plot_predictions</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="kb_plot_predictions-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="kb_plot_predictions-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Canopy biomass by year (columns):</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="kb_predict_biomass_canopy.html">kb_predict_biomass_canopy</a></span><span class="op">(</span></span></span>
@@ -169,21 +181,20 @@ columns with intervals. The result is a <code>ggplot</code> that can be extended
 <span class="r-in"><span>  pool_by <span class="op">=</span> <span class="st">"year"</span></span></span>
 <span class="r-in"><span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">kb_plot_predictions</span><span class="op">(</span>geom <span class="op">=</span> <span class="st">"bar"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="kb_plot_predictions-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="kb_plot_predictions-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Allometric curve on log-log axes:</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="kb_predict_weight.html">kb_predict_weight</a></span><span class="op">(</span><span class="va">fit</span>, <span class="fu"><a href="kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">kb_plot_predictions</span><span class="op">(</span>log_axis <span class="op">=</span> <span class="st">"xy"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="kb_plot_predictions-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="kb_plot_predictions-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Cover curve on log-log axes, over positive cover values:</span></span></span>
-<span class="r-in"><span><span class="va">cover_fit</span> <span class="op">&lt;-</span> <span class="va">fit_cover_calibration_sim_nereo</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="kb_predict_cover_calibration.html">kb_predict_cover_calibration</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">cover_fit</span>,</span></span>
 <span class="r-in"><span>  <span class="fu"><a href="kb_new_data.html">kb_new_data</a></span><span class="op">(</span><span class="va">cover_fit</span>, cover <span class="op">=</span> <span class="fl">10</span><span class="op">^</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">0</span>, length.out <span class="op">=</span> <span class="fl">30</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">kb_plot_predictions</span><span class="op">(</span>log_axis <span class="op">=</span> <span class="st">"xy"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="kb_plot_predictions-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="kb_plot_predictions-8.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -300,6 +300,25 @@ kb_predict_cover_calibration(fit_cover, kb_new_data(fit_cover)) |>
 
 ![](kelpbio_files/figure-html/unnamed-chunk-15-1.png)
 
+The fit’s data hold each survey’s [tide-corrected
+cover](https://hakaiinstitute.github.io/kelpbio/articles/methods.html#cover-calibration)
+and mean biomass, so the observations can be added to the curve as a
+layer.
+
+``` r
+
+kb_predict_cover_calibration(fit_cover, kb_new_data(fit_cover, by = "site")) |>
+  kb_plot_predictions() +
+  geom_point(
+    data = fit_cover$data,
+    aes(x = cover, y = biomass_kg_m2),
+    alpha = 0.3,
+    inherit.aes = FALSE
+  )
+```
+
+![](kelpbio_files/figure-html/unnamed-chunk-16-1.png)
+
 ### Total biomass
 
 The cover calibration model is applied to each canopy map to estimate
@@ -346,7 +365,7 @@ totals
 kb_plot_predictions(totals, geom = "bar")
 ```
 
-![](kelpbio_files/figure-html/unnamed-chunk-16-1.png)
+![](kelpbio_files/figure-html/unnamed-chunk-17-1.png)
 
 `pool_by` pools the estimates by group, in this case to give the total
 biomass in each year and region, summed across sites, with the
@@ -363,7 +382,7 @@ kb_predict_biomass_canopy(
   kb_plot_predictions(geom = "bar")
 ```
 
-![](kelpbio_files/figure-html/unnamed-chunk-17-1.png)
+![](kelpbio_files/figure-html/unnamed-chunk-18-1.png)
 
 See the [methods
 article](https://hakaiinstitute.github.io/kelpbio/articles/methods.html#survey-design)

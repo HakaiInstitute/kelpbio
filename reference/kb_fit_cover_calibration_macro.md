@@ -92,7 +92,9 @@ kb_fit_cover_calibration_macro(
 
 A `kb_fit_cover_calibration_macro` object (a `kb_fit`). Its `data` holds
 the fitted surveys, with `biomass_kg_m2` the mean of each survey's draws
-and `biomass_sd_kg_m2` their SD.
+and `biomass_sd_kg_m2` their SD, and `cover` its tide-corrected plot
+cover (0 to 1) at the posterior median `tide_height_slope`, the x-axis
+of the calibration's curves, for plotting the surveys on them.
 
 ## Details
 

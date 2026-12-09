@@ -9,7 +9,7 @@ Nereocystis luetkeana via Stan."><meta property="og:image" content="https://haka
 
     <a class="navbar-brand me-2" href="../index.html">kelpbio</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -131,7 +131,9 @@ progress for <code><a href="kb_progress.html">kb_progress()</a></code>, or <code
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>kb_fit_cover_calibration_nereo</code> object (a <code>kb_fit</code>). Its <code>data</code>
 holds the fitted surveys, with <code>biomass_kg_m2</code> the mean of each survey's
-draws and <code>biomass_sd_kg_m2</code> their SD.</p>
+draws and <code>biomass_sd_kg_m2</code> their SD, and <code>cover</code> its tide-corrected plot
+cover (0 to 1) at the posterior median <code>tide_height_slope</code>, the x-axis of
+the calibration's curves, for plotting the surveys on them.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
