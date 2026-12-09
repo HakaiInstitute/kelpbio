@@ -43,6 +43,17 @@
 #'     alpha = 0.3
 #'   )
 #'
+#' # Add the surveys a cover calibration was fitted to, at their tide-corrected
+#' # cover:
+#' cover_fit <- fit_cover_calibration_sim_nereo
+#' kb_predict_cover_calibration(cover_fit, kb_new_data(cover_fit)) |>
+#'   kb_plot_predictions() +
+#'   ggplot2::geom_point(
+#'     ggplot2::aes(cover, biomass_kg_m2),
+#'     data = cover_fit$data,
+#'     alpha = 0.3
+#'   )
+#'
 #' # Expected size by site (pointrange):
 #' kb_predict_size(
 #'   fit_size_sim_nereo,
@@ -68,7 +79,6 @@
 #'   kb_plot_predictions(log_axis = "xy")
 #'
 #' # Cover curve on log-log axes, over positive cover values:
-#' cover_fit <- fit_cover_calibration_sim_nereo
 #' kb_predict_cover_calibration(
 #'   cover_fit,
 #'   kb_new_data(cover_fit, cover = 10^seq(-3, 0, length.out = 30))

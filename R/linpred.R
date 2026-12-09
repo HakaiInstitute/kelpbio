@@ -170,6 +170,10 @@ data_linpred <- function(
       call = call
     )
     grid <- tibble::as_tibble(fit$data)
+    # The stored cover is for plotting the surveys on the curves; predictions
+    # at the surveys derive cover per draw, and would plot over it if it were
+    # a column.
+    grid$cover <- NULL
   } else {
     .with_call(
       {
@@ -180,8 +184,11 @@ data_linpred <- function(
       call
     )
     grid <- tibble::as_tibble(new_data)
-    # Excludes cover, which is derived rather than a data column.
-    predictor <- intersect(fit$meta[["predictor"]], names(fit$data))
+    # Cover runs over its whole range, 0 to 1, so it is not checked against the
+    # surveys' range.
+    predictor <- if (!inherits(fit, "kb_fit_cover_calibration")) {
+      intersect(fit$meta[["predictor"]], names(fit$data))
+    }
     if (length(predictor)) {
       warn_outside_range(fit, grid[[predictor]], predictor)
     }

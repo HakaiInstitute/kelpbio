@@ -14,6 +14,8 @@ test_that("kb_predict_cover_calibration at the observed data matches augment", {
     expect_equal(nrow(p), nobs(fit))
     expect_equal(p$estimate, signif(augment(fit)$fitted, 3))
     expect_identical(attr(p, "kb_response"), "biomass_kg_m2")
+    # the stored cover is for plotting the surveys, not a prediction column
+    expect_false("cover" %in% names(p))
   }
 })
 

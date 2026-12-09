@@ -57,7 +57,9 @@ progress for \code{\link[=kb_progress]{kb_progress()}}, or \code{NULL} (the defa
 \value{
 A \code{kb_fit_cover_calibration_nereo} object (a \code{kb_fit}). Its \code{data}
 holds the fitted surveys, with \code{biomass_kg_m2} the mean of each survey's
-draws and \code{biomass_sd_kg_m2} their SD.
+draws and \code{biomass_sd_kg_m2} their SD, and \code{cover} its tide-corrected plot
+cover (0 to 1) at the posterior median \code{tide_height_slope}, the x-axis of
+the calibration's curves, for plotting the surveys on them.
 }
 \description{
 Fit a calibration of in situ survey biomass on plot cover for

@@ -54,10 +54,16 @@ jobs:
       # i.e. tbb.dll loads but lacks the expected exports), so the pin is
       # removed and RcppParallel resolves to current. See stan-dev/rstan#979,
       # #1041; restore a pin only if the "module" error returns.
+      # RcppEigen is pinned to 0.3.4.0.2: 0.5.0.1 bundles an Eigen that calls
+      # packetSegment() on Stan Math's Holder evaluator, which StanHeaders
+      # 2.39.1.1 (Stan Math 5.3.0) lacks, so the Stan models fail to compile on
+      # AVX runners. Remove the pin once a StanHeaders release ships Stan Math
+      # >= 5.4.0; see stan-dev/rstan#1204.
       - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           extra-packages: >-
             any::rcmdcheck
+            RcppEigen@0.3.4.0.2
           needs: check
 
       - uses: r-lib/actions/check-r-package@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
